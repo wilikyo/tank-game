@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#191c24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>坦克迷阵 · TANK ARENA</title>
 <style>
 :root{color-scheme:light;--ink:#202331;--paper:#faf9f5;--wall:#313440;--orange:#ff8332;--blue:#3489e9;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}
@@ -15,12 +17,28 @@ main{width:min(1230px,96vw);height:calc(100dvh - 60px);margin:auto;padding:12px 
 .scoreboard{height:73px;gap:clamp(8px,2vw,24px);justify-content:center;background:var(--paper);border:1px solid #d2d1c9;border-radius:5px;padding:0 18px}.player{flex:1;gap:12px}.player.right{flex-direction:row-reverse;text-align:right}.portrait{width:48px;height:45px}.score{font:bold 37px/1 Consolas,monospace;margin-left:auto}.right .score{margin-left:0;margin-right:auto}.player-text{min-width:60px;font-size:14px}.ammo{display:flex;gap:3px;margin:5px 0 2px}.right .ammo{justify-content:flex-end}.ammo i{width:9px;height:5px;border-radius:1px;background:#d4d3cf}.ammo i.ready{background:var(--paint,#ff882c);box-shadow:inset 0 0 0 1px #31344045}.right{--paint:#fff}.player-text small{display:block;color:#635a51;font-size:11px}.player-text small:empty{display:none}.versus{font:900 13px Consolas,monospace;background:var(--ink);color:white;padding:5px 7px;border-radius:3px}
 dialog{width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);border:2px solid #252935;border-radius:13px;padding:0;background:#f9f8f4;color:var(--ink);box-shadow:6px 7px 0 #16192556;overscroll-behavior:contain}dialog::backdrop{background:#191c2994;backdrop-filter:blur(2px)}.dialog-body{padding:clamp(20px,4vw,32px)}.dialog-body h1{font-size:clamp(24px,4vw,32px);margin:0 0 17px;letter-spacing:-.04em}.dialog-body p{line-height:1.65;font-size:14px;color:#545660;margin:8px 0 18px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{min-height:130px;background:#fff;border:1.5px solid #c3c3c0;border-radius:8px;padding:15px 10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px}.card:hover,.card:focus-visible{background:#fff1e4;border-color:#d76c25}.card b{font-size:19px}.card small{font-size:12px;color:#5f626c}.device{width:35px;height:25px;position:relative;margin:4px 0 8px;border:3px solid var(--ink);border-radius:3px;background:#ffc18d}.device.pc:after{content:"";position:absolute;bottom:-7px;left:7px;background:var(--ink);height:3px;width:16px}.device.mobile{width:18px;height:30px;margin:0 0 7px;background:#a2cbf3}.device.mobile:after{content:"";height:2px;width:4px;position:absolute;bottom:1px;left:4px;background:var(--ink)}
 .stack{display:grid;gap:9px}.action{border-radius:6px;padding:12px 15px;border:1px solid #b9bab7;background:white;text-align:center;font-weight:650}.action.primary{background:#242836;color:white;border-color:#242836}.action:hover{filter:brightness(.93)}.back{border:0;background:none;padding:12px 0 0;font-size:13px;color:#525567}.history{border-top:1px solid #d5d3ca;margin-top:18px;padding-top:12px;font-size:12px;color:#60616a}.rules{display:grid;gap:8px;font-size:13px;line-height:1.5;margin:0 0 15px}.rules div{display:grid;grid-template-columns:70px 1fr;gap:8px}.rules dt{font-weight:bold}.rules dd{margin:0;color:#51545c}.touch-controls{display:flex;align-items:center;justify-content:space-between;padding:0 max(6vw,env(safe-area-inset-right)) 0 max(6vw,env(safe-area-inset-left));touch-action:none;user-select:none}.stick,.trigger{touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid #9c9da1;display:grid;place-items:center;background:#d6d6d2;border-radius:50%;position:relative}.stick{height:94px;width:94px;background:radial-gradient(circle,#dddcd8 30%,#c4c5c4 100%)}.stick:before,.stick:after{content:"";position:absolute;background:#a6a7a8;width:68%;height:1px}.stick:after{transform:rotate(90deg)}.stick-knob{z-index:1;border:2px solid #898d94;width:41%;height:41%;border-radius:50%;background:#faf9f5;pointer-events:none}.trigger{width:77px;height:77px;border:3px solid #a94c18;background:var(--orange);font-weight:800;color:#251b19;box-shadow:0 3px 0 #a94c18}.trigger:active,.trigger.down{transform:translateY(2px);box-shadow:none;background:#ee7428}[hidden]{display:none!important}
-body.mobile{--game-w:100dvw;--game-h:100dvh;overflow:hidden;overscroll-behavior:none}
+body.mobile{--game-w:100dvw;--game-h:100dvh;--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--header-h:calc(36px + var(--safe-t));overflow:hidden;overscroll-behavior:none}
 .mobile .stage{position:fixed;top:0;left:0;width:var(--game-w);height:var(--game-h);background:#eeede8}
-body.mobile header{height:36px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
-body.mobile main{height:calc(var(--game-h) - 36px);width:100%;padding:4px max(88px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(88px,env(safe-area-inset-left));gap:4px;grid-template-rows:auto minmax(0,1fr) auto}
-.mobile .touch-controls{position:absolute;left:0;right:0;bottom:17%;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));pointer-events:none}
-.mobile .touch-controls>*{pointer-events:auto}.mobile .stick{width:74px;height:74px}.mobile .trigger{width:64px;height:64px}
+body.mobile header{height:var(--header-h);padding:var(--safe-t) max(14px,var(--safe-r)) 0 max(14px,var(--safe-l))}
+body.mobile main{height:calc(var(--game-h) - var(--header-h));width:100%;padding:4px max(8px,var(--safe-r)) max(4px,var(--safe-b)) max(8px,var(--safe-l));gap:4px;grid-template-rows:auto minmax(0,1fr) auto}
+#fullscreen{display:none}.mobile #fullscreen{display:flex}
+.mobile header button,.mobile dialog button{touch-action:manipulation}
+#screen-hint{position:absolute;z-index:2;top:var(--header-h);right:max(10px,var(--safe-r));max-width:75%;background:var(--ink);color:white;border-radius:6px;padding:8px 12px;font-size:13px;pointer-events:none}
+body.mobile{
+  --stick-size:min(clamp(102px,calc(var(--game-h)*.30),144px),calc(var(--game-w)*.18));
+  --fire-size:min(clamp(88px,calc(var(--game-h)*.25),120px),var(--stick-size));
+  --thumb-inset:clamp(22px,calc(var(--game-w)*.044),54px);
+  --control-lane:calc(var(--thumb-inset) + var(--stick-size) + 8px);
+}
+.mobile:not(.watching) .field{margin-inline:var(--control-lane)}
+.mobile .touch-controls{
+  position:absolute;inset:calc(var(--header-h) + 32px) var(--safe-r) calc(var(--safe-b) + 49px) var(--safe-l);
+  padding:0;pointer-events:none;-webkit-touch-callout:none
+}
+#move-zone{position:absolute;inset:20% auto 0 0;width:var(--control-lane);touch-action:none;pointer-events:auto}
+.mobile #stick{position:absolute;width:var(--stick-size);height:var(--stick-size);left:var(--thumb-inset);bottom:4%;pointer-events:none;opacity:.79}
+.mobile #move-zone:active #stick{opacity:.91}
+.mobile #trigger{position:absolute;right:var(--thumb-inset);bottom:4%;width:var(--fire-size);height:var(--fire-size);pointer-events:auto;font-size:19px;opacity:.9}
 .mobile dialog{width:min(460px,calc(var(--game-w) - 24px));max-width:none;max-height:calc(var(--game-h) - 20px)}
 .mobile .dialog-body{padding:15px 20px}.mobile .dialog-body h1{font-size:22px;margin-bottom:6px}
 .color-row{margin:12px 0 17px}.color-row strong{font-size:14px}.swatches{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
@@ -30,18 +48,17 @@ body.mobile main{height:calc(var(--game-h) - 36px);width:100%;padding:4px max(88
 .bot-level legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}
 .bot-level legend::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;background:var(--paint);border:1px solid var(--ink);border-radius:3px}
 .bot-level label{position:relative;flex:1;cursor:pointer}.bot-level input{position:absolute;opacity:0;width:1px;height:1px}
-.bot-level span{display:block;border:1px solid #b9bab7;border-radius:5px;padding:8px;text-align:center;font-size:14px;background:white}
+.bot-level span{display:block;border:1px solid #b9bab7;border-radius:5px;padding:8px 3px;text-align:center;font-size:14px;background:white;white-space:nowrap}
 .bot-level input:checked+span{background:var(--ink);border-color:var(--ink);color:white}.bot-level input:focus-visible+span{outline:3px solid #dc6325;outline-offset:2px}
 .bot-count{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-weight:650;font-size:14px}.bot-count select{font:inherit;color:var(--ink);background:white;border:1px solid #b9bab7;border-radius:5px;padding:5px 10px}
 #watch-speed{display:flex;align-items:center;gap:3px}#watch-speed span{font-size:12px;margin-right:4px}#watch-speed button{padding:3px 9px;border:1px solid #b9bab7;border-radius:4px;background:var(--paper);font-weight:700;min-height:27px}#watch-speed button[aria-pressed=true]{background:var(--ink);color:white}
 .scoreboard.multi{display:grid;grid-template-columns:repeat(var(--seats),minmax(0,1fr));gap:5px;padding:0 8px}.multi .versus{display:none}.multi .player{gap:4px;min-width:0;justify-content:center;flex-direction:row;text-align:left}.multi .player-text{min-width:0}.multi .ammo{justify-content:flex-start}.multi .score{font-size:23px;margin:0 2px}.multi .portrait{width:27px;height:26px}.multi .player-text strong{font-size:12px}
 body.mobile .multi .portrait{display:none}
-body.mobile .roster .bot-level{display:flex;align-items:center;margin-bottom:6px}body.mobile .roster .bot-level legend{float:left;margin:0 5px 0 0}body.mobile .roster .bot-level span{padding:6px}
-body.mobile.watching main{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+body.mobile .roster .bot-level{display:flex;align-items:center;margin-bottom:6px}body.mobile .roster .bot-level legend{float:left;min-width:83px;margin:0 5px 0 0}body.mobile .roster .bot-level span{padding:6px 3px}
 .swatch{background:var(--paint);border:2px solid #656776;border-radius:50%;width:29px;height:29px;padding:0}
 .swatch[aria-pressed=true]{outline:2px solid #242836;outline-offset:2px}.swatch:disabled{opacity:.22}.color-row~.back{margin-left:14px}
 @media(orientation:portrait){
-  body.mobile{--game-w:100dvh;--game-h:100dvw}
+  body.mobile{--game-w:100dvh;--game-h:100dvw;--safe-l:env(safe-area-inset-top,0px);--safe-r:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-right,0px);--safe-b:env(safe-area-inset-left,0px)}
   .mobile .stage{left:100%;transform-origin:0 0;transform:rotate(90deg)}
   .mobile dialog{position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg)}
 }
@@ -67,8 +84,13 @@ body.mobile .scoreboard{height:54px}body.mobile .portrait{height:36px;width:38px
 
 
 
-<meta name="tank-version" content="1.3.0">
-<meta name="tank-build" content="75362de761108033">
+
+
+
+<link rel="manifest" href="./game.webmanifest">
+<link rel="apple-touch-icon" href="./tank-192.png">
+<meta name="tank-version" content="1.7.0">
+<meta name="tank-build" content="5326a142f8c0f1df">
 <style>
 #release-version{font-variant-numeric:tabular-nums}
 .release-notes{margin:14px 0;border-top:1px solid #cccac3;padding-top:10px;font-size:12px}
@@ -89,7 +111,8 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
 <body>
 <div class="stage">
 <header><div class="brand"><span class="brand-mark" aria-hidden="true"></span><strong>坦克迷阵</strong><span class="wordmark">TANK ARENA</span></div>
-<nav aria-label="对战操作"><button id="guide" class="tool" title="玩法"><span aria-hidden="true">?</span> 玩法</button><button id="menu" class="tool" title="暂停菜单"><span aria-hidden="true">Ⅱ</span> 菜单</button></nav></header>
+<nav aria-label="对战操作"><button id="fullscreen" class="tool" type="button" aria-pressed="false">全屏</button><button id="guide" class="tool" title="玩法"><span aria-hidden="true">?</span> 玩法</button><button id="menu" class="tool" title="暂停菜单"><span aria-hidden="true">Ⅱ</span> 菜单</button></nav></header>
+<div id="screen-hint" role="status" hidden></div>
 <main>
 <section class="hud"><div class="round"><i></i>第 <b id="round">01</b> 局</div><div id="watch-speed" role="group" aria-label="观战倍速" hidden><span>倍速</span><button type="button" value="1" aria-pressed="true">1×</button><button type="button" value="2" aria-pressed="false">2×</button><button type="button" value="4" aria-pressed="false">4×</button></div><div class="mode-tag" id="mode-label">迷宫对决</div></section>
 <div class="field" id="field"><canvas id="board" aria-label="坦克对战迷宫"></canvas></div>
@@ -98,7 +121,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
 <div class="versus">VS</div>
 <div class="player right"><canvas class="portrait" width="96" height="90" aria-hidden="true"></canvas><div class="player-text"><strong id="name1">GPT</strong><div class="ammo" id="ammo1"></div><small id="item1"></small></div><b class="score" id="score1">0</b></div>
 </section>
-<div class="touch-controls" id="touch-controls" hidden><div class="stick" id="stick" aria-label="移动轮盘"><div class="stick-knob"></div></div><button class="trigger" id="trigger" aria-label="开火">开火</button></div>
+<div class="touch-controls" id="touch-controls" hidden><div id="move-zone" aria-label="移动区域"><div class="stick" id="stick" aria-label="移动轮盘"><div class="stick-knob"></div></div></div><button class="trigger" id="trigger" aria-label="开火">开火</button></div>
 </main>
 </div>
 <dialog id="panel" aria-labelledby="panel-title"><div class="dialog-body" id="panel-body"></div></dialog>
@@ -187,6 +210,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
   }
   const idle=()=>({drive:0,turn:0,held:false,press:0});
   function createPilot(level,id){
+    if(level==='wolf')return new global.WolfPilot(id);
     return ['medium','hard'].includes(level) ? new global.TankPilot(level,id) : new EasyPilot(id);
   }
   class Game {
@@ -530,7 +554,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
     const k=clamp(-(x*dx+y*dy)/(dx*dx+dy*dy||1),0,1);
     return Math.hypot(x+dx*k,y+dy*k);
   }
-  function hazards(g,t,enemy,input,steps,hard,branchMissiles=false){
+  function hazards(g,t,enemy,input,steps,hard,branchMissiles=false,straightMissiles=null){
     const slices=Array.from({length:steps},()=>[]);
     function add(b,delay=0,confidence=1){
       const life=Math.min(b.life-b.age,steps*H-delay);
@@ -557,7 +581,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       }
     }
     for(const b of g.bullets){
-      if(b.kind==='seeker'){
+      if(b.kind==='seeker' && !straightMissiles?.has(b)){
         if(branchMissiles)continue;
         const copy={...b},dummy={tanks:g.tanks,maze:g.maze};
         for(let j=0;j<steps && copy.age<copy.life;j++){
@@ -1190,12 +1214,22 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
         const shield = item.kind === 'shield' && game.bullets.length >= 3;
         const denial = item.kind === 'laser' && !enemy.item && enemyEta < 4.5 &&
           eta < enemyEta + .35 ? 2.45 : 0;
-        const bonus = (shield ? .85 : 0) + denial;
+        const premium = item.kind === 'laser' || item.kind === 'shield';
+        // A long detour is worthwhile for the beam, unless the opponent can
+        // take it first. Account for other claimants in a free-for-all.
+        let rival = enemy.item ? Infinity : enemyEta;
+        if (premium) for (const other of game.tanks) {
+          if (other !== me && other !== enemy && other.alive && !other.item) {
+            rival = Math.min(rival, atlas.eta(other, item));
+          }
+        }
+        const race = premium && eta <= rival + .48;
+        const bonus = (shield ? .85 : 0) + denial + (race ? (item.kind === 'laser' ? 4 : 1.6) : 0);
         const risk = atlas.depth[game.maze.cell(item)] * .12;
         const value = itemValue[item.kind] + bonus - eta * 1.04 - pressure * 1.15 -
           risk - (contested ? Math.min(3, (eta - enemyEta) * 1.4) : 0);
         if (!best || value > best.value) {
-          best = { kind: 'pickup', target: item, value };
+          best = { kind: 'pickup', target: item, value, race };
         }
       }
       return best;
@@ -1219,6 +1253,69 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
         if (!best || score > best.value) best = { kind: 'retreat', target: p, value: score };
       }
       return best;
+    }
+
+    beamCover(game, me, enemy, imminent = null) {
+      if (!enemy.alive || me.item === 'shield' || me.item === 'laser') return null;
+      const armed = enemy.item === 'laser';
+      const drop = !enemy.item && (imminent || game.items.find(item => item.kind === 'laser' &&
+        dist(item,enemy) < 1.1 && dist(item,me) > dist(item,enemy) + .3 &&
+        walkable(game.maze,enemy,item)));
+      if (!armed && !drop) return null;
+      const source = drop || enemy;
+      const maze = game.maze;
+      const here = maze.cell(me);
+      const cached = this.cover;
+      if (cached && cached.until > game.time && cached.cell === here &&
+          dist(cached.source,source) < .25 && Math.abs(angleDiff(cached.heading,enemy.a)) < .32) {
+        return cached.goal;
+      }
+      // Count angles that can reach each escape point, including reflected
+      // beams. Stop a ray at its first return through the shooter's body.
+      const candidates = [{ p: {x:me.x,y:me.y}, risk: 0, cost: 0 }];
+      // A step behind a corner can be enough. Cell centers alone miss
+      // pockets of cover between a side wall and a reflected beam.
+      for(const dx of [-.26,.26])for(const dy of [-.26,.26]){
+        const c=this.atlas.centers[here],p={x:c.x+dx,y:c.y+dy};
+        if(dist(me,p)<.10 || !walkable(maze,me,p))continue;
+        const eta=dist(me,p)/2.02;
+        candidates.push({p,risk:0,cost:eta*.8+(this.traffic?.risk(p,eta)||0)*2});
+      }
+      for (const cell of this.atlas.options(here, 2)) {
+        const p = this.atlas.centers[cell];
+        if (dist(me,p) < .15 || !walkable(maze,me,p)) continue;
+        const eta = dist(me,p)/2.02;
+        const cost = eta * .8 + this.atlas.depth[cell] * .15 +
+          (this.traffic?.risk(p,eta) || 0) * 2;
+        candidates.push({p,risk:0,cost});
+      }
+      for (const c of candidates) {
+        if (maze.visible(source,c.p)) c.risk += 3;
+      }
+      for (let k = -48; k < 48; k++) {
+        const offset = k * Math.PI / 48;
+        const path = TankTactics.flight(maze,source,enemy.a + offset,Math.hypot(maze.cols,maze.rows)*8,0,6);
+        for (const part of path) {
+          const length = part.end - part.start;
+          const along = (source.x-part.x)*part.dx + (source.y-part.y)*part.dy;
+          const lateral = (source.x-part.x)*part.dy - (source.y-part.y)*part.dx;
+          const returns = part.bounced && along > 0 && Math.abs(lateral) <= BODY;
+          const end = returns ? Math.min(length,along) : length;
+          for (const c of candidates) {
+            const x = c.p.x-part.x, y = c.p.y-part.y;
+            const at = clamp(x*part.dx + y*part.dy,0,end);
+            if ((x-at*part.dx)**2 + (y-at*part.dy)**2 < .24**2) {
+              c.risk += 1/(1+Math.abs(offset)*1.6);
+            }
+          }
+          if (end < length) break;
+        }
+      }
+      let best = candidates[0];
+      for (const c of candidates) if (c.cost+c.risk < best.cost+best.risk) best = c;
+      const goal = {type:'beamCover', p:best.p, target:best.p};
+      this.cover = {cell:here,source:{x:source.x,y:source.y},heading:enemy.a,until:game.time+.16,goal};
+      return goal;
     }
 
     wallRoutes(me,missile){
@@ -1283,6 +1380,13 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
             if(missile){
               const hidden=!maze.visible(missile,point,TankArena.SHOT);
               value+=1.4*hidden+.45*Math.min(5,dist(missile,point));
+              // Reach a bend while the seeker is still pointing down the
+              // previous corridor. Only favor a bend with room to continue.
+              const prev=atlas.centers[cells.at(-2)];
+              const incoming=cells.length===2?missile:atlas.centers[cells.at(-3)];
+              const heading=Math.atan2(prev.y-incoming.y,prev.x-incoming.x);
+              const bend=Math.abs(Math.sin(heading-bearing(prev,point)));
+              if(!atlas.depth[last])value+=bend*(cells.length===2?2.1:1.15);
             }
             if(pursuers.length){
               const gap=Math.min(...pursuers.map(t=>dist(t,point)+
@@ -1402,7 +1506,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       this.goal = target;
       const mines = game.mines.filter(m => m.armed);
       const route = routeInfo(game.maze, me, target.target, mines);
-      return { p: route.next, type: target.kind, target: target.target };
+      return { p: route.next, type: target.kind, target: target.target, race: target.race };
     }
   }
 
@@ -1834,7 +1938,8 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
         cmd.held = game.time < this.burstUntil && this.ordnance.sweepSafe(game, me, cmd, foe);
         return;
       }
-      if (game.time < this.nextTap && (!policy.follow || game.time - (this.lastTap?.at ?? 0) < .083)) return;
+      if (me.item !== 'laser' && game.time < this.nextTap &&
+          (!policy.follow || game.time - (this.lastTap?.at ?? 0) < .083)) return;
       if (me.item === 'mine' && this.ordnance.evaluateMine(game, me, foe, cmd, forecasts)) {
         cmd.press = 1;
         cmd.held = true;
@@ -1881,8 +1986,14 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
         else if (expires > 1.3 && shot.kill < .37) threshold += .23;
       }
       if (shot.value < threshold + policy.threshold) return;
+      if (!weapon && ammo <= 3 && gap > 1.6 && !shot.followup && !shot.seal) {
+        const soon = game.bullets.some(b => b.owner === me.id && b.kind === 'regular' && b.life - b.age < 1);
+        const needed = ammo === 1 ? .78 : ammo === 2 ? .57 : .37;
+        if (!soon && shot.kill < needed && shot.impact > .48) return;
+        if (!soon && ammo === 1 && shot.impact > .65 && !shot.audit?.trapped) return;
+      }
       if (duel?.conserve(game,me,foe,shot)) return;
-      if (weapon === 'seeker' && !this.ordnance.guidedLaunch(game, me, foe, cmd, shot, forecasts[0])) return;
+      if (weapon === 'seeker' && !this.ordnance.guidedLaunch(game, real, foe, cmd, forecasts[0])) return;
       if (!this.canEscape(game, me, real, cmd, shot, foe)) return;
       cmd.press = 1;
       cmd.held = true;
@@ -1928,8 +2039,18 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       this.ready = opponent.alive && (game.count(opponent.id) < 5 ||
         (opponent.item && opponent.item !== 'shield'));
       this.playerFiring = Boolean(input.press || input.edges?.includes(true));
-      this.parts = hazards(game, tank, opponent, input, steps, false, true);
       this.missiles = new TankMissileEvasion(game, tank, opponent, this.foeForecast);
+      // Before guidance starts all branches share one reflected path. In a
+      // dense barrage, trace it once and reserve branching for active locks.
+      this.compact = steps === 8;
+      const straight = new Set();
+      if (this.compact) {
+        for (const b of this.missiles.seeds) {
+          if (b.age + steps*H < TankArena.SEEKER_DELAY) straight.add(b);
+        }
+        this.missiles.seeds = this.missiles.seeds.filter(b => !straight.has(b));
+      }
+      this.parts = hazards(game, tank, opponent, input, steps, false, true, straight);
       this.bounds = [];
       this.addMuzzleForecast(input);
       this.index();
@@ -2047,7 +2168,8 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
 
     cost(p, q, step) {
       const danger = Math.max(this.crossings(p, q, step), this.minesAt(p, q));
-      const gun = Math.max(this.gunLane(q, step), this.beams?.length ? TankOrdnance.beamRisk(q, this.beams, step) : 0);
+      const sweep = step===0 && this.beams?.sweep ? TankOrdnance.sweepRisk(p,q,this.beams.sweep) : 0;
+      const gun = Math.max(this.gunLane(q, step), this.beams?.length ? TankOrdnance.beamRisk(q, this.beams, step) : 0) + sweep;
       const shield = this.tank.item === 'shield';
       return { danger: danger * (shield ? .62 : 1), gun: gun * (shield ? .5 : 1) };
     }
@@ -2098,13 +2220,21 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       for(const shell of missiles || []){
         if(shell.hitSelf){safestMargin=0;break;}
         if(shell.done || shell.targetId!==ctx.me.id)continue;
+        // Approaching behind cover can put a rival nearer to the seeker
+        // than us, even when the rival is across a wall.
+        if(ctx.enemy.alive){
+          const foe=goal.foeLine?.[step+1] || ctx.enemy;
+          const lead=dist(shell,p)-dist(shell,foe);
+          const cover=!ctx.g.maze.visible(foe,p,TankArena.SHOT);
+          value+=.65*clamp(lead,-6,0) + .6*Number(cover);
+        }
         const gap=dist(shell,p);
         const away=(shell.x-p.x)*shell.dx+(shell.y-p.y)*shell.dy>0;
         const delayed=gap>.63 && away && shell.age-shell.lastBank<.55;
         const cover=shell.liveTarget===-1 && gap>.6;
         safestMargin=Math.min(safestMargin,.48*Math.min(3.2,gap)+1.5*Number(delayed)+.95*Number(cover));
       }
-      value+=Number.isFinite(safestMargin)?safestMargin:2.8;
+      value+=Number.isFinite(safestMargin)?safestMargin:5.8;
     }
     let clearance=goal.buffer;
     for(const foe of goal.pursuers){
@@ -2140,6 +2270,86 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       result.push(move);
     }
     return result;
+  }
+
+  // Recheck the first few tenths of a second at arena tick resolution. During
+  // each tick tanks move first, then a shell sweeps past their new positions.
+  function imminentTracks(ctx) {
+    const { STEP, BODY, SHOT } = TankArena;
+    const ticks = [];
+    const horizon = 48;
+    for (let j = 0; j < 4; j++) {
+      for (const part of ctx.field.parts[j]) {
+        if (part.confidence !== 1) continue;
+        const start = (j + part.lo) * H;
+        const end = Math.min((j + part.hi) * H, horizon * STEP);
+        const reach = BODY + SHOT + .05 + 2.02 * end;
+        if (end <= start || TankTactics.relativeClearance(ctx.me, ctx.me, part.p, part.q) > reach) continue;
+        const duration = (part.hi - part.lo) * H;
+        const vx = (part.q.x - part.p.x) / duration;
+        const vy = (part.q.y - part.p.y) / duration;
+        for (let k = Math.floor(start / STEP); k * STEP < end; k++) {
+          const from = Math.max(k * STEP, start);
+          const dt = Math.min((k + 1) * STEP, end) - from;
+          if (dt < 1e-9) continue;
+          (ticks[k] ||= []).push({
+            x: part.p.x + vx * (from - start), y: part.p.y + vy * (from - start),
+            dx: vx * dt, dy: vy * dt, lengthSq: (vx * vx + vy * vy) * dt * dt
+          });
+        }
+      }
+    }
+    return ticks;
+  }
+
+  function escapeScore(ctx, ticks, first, second, split) {
+    const { STEP, BODY, SHOT } = TankArena;
+    const p = pose(ctx.me);
+    let clearance = .38;
+    for (let k = 0; k < ticks.length; k++) {
+      const move = k < split ? first : second;
+      ctx.g.move(p, commandFor(move, p, STEP), STEP);
+      if (ctx.g.mines.length && ctx.field.minesAt(p,p) >= 45) return k;
+      if (!ticks[k]) continue;
+      for (const segment of ticks[k]) {
+        const x = p.x - segment.x, y = p.y - segment.y;
+        const f = clamp((x * segment.dx + y * segment.dy) / segment.lengthSq, 0, 1);
+        const gap = Math.hypot(x - segment.dx * f, y - segment.dy * f);
+        if (gap <= BODY + SHOT) return k;
+        clearance = Math.min(clearance, gap);
+      }
+    }
+    return 100 + clearance;
+  }
+
+  function lastDodge(ctx, planned) {
+    if (!ctx.g.bullets.length || ctx.field.missiles.seeds.length) return planned;
+    if (ctx.goal.trade) return planned;
+    const ticks = imminentTracks(ctx);
+    if (!ticks.length) return planned;
+    let score = escapeScore(ctx, ticks, planned, planned, 0);
+    if (score >= 100) return planned;
+    // A full-speed turn can clip the wall. Try braking, reversing, and
+    // changing steering after one decision interval, keeping the best margin.
+    const moves = [planned, fixed(0,0)];
+    for (const drive of [-1,1]) {
+      for (const turn of [-1,0,1]) moves.push(fixed(drive,turn));
+    }
+    let best = planned;
+    for (const first of moves) {
+      const value = escapeScore(ctx, ticks, first, first, 0);
+      if (value > score) { score = value; best = first; }
+    }
+    if (score < 100.24 && ticks.length > 8) {
+      for (const first of moves) {
+        for (const second of moves) {
+          if (first === second) continue;
+          const value = escapeScore(ctx, ticks, first, second, 8);
+          if (value > score) { score = value; best = first; }
+        }
+      }
+    }
+    return best;
   }
 
   class ManeuverSearch {
@@ -2219,7 +2429,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
         }else if(arrived){
           steering=ctx.goal.watch ? aimDrive(0,bearing(p,ctx.goal.watch)) : fixed(0,0);
         }
-        if(i===0 && ctx.goal.routes)first=steering;
+        if(i===0)first=steering;
         const control=commandFor(steering,p,H);
         if(i===0)change+=Math.abs(first.drive-this.last.drive)*.025;
         advance(ctx.g, p, control, H);
@@ -2244,7 +2454,8 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       }
       const facing = ctx.combat ? 0 :
         Math.cos(angleDiff(bearing(p, ctx.goal.p), p.a)) * .18;
-      const driveWeight = ctx.goal.type === 'close' ? 7.2 : ctx.goal.type === 'press' ? 5.1 : ctx.goal.type === 'flank' ? 4.4 : ctx.combat ? 1.35 : 5.2;
+      const pushing=ctx.goal.type==='shieldPush';
+      const driveWeight = pushing ? 8 : ctx.goal.type === 'close' ? 7.2 : ctx.goal.type === 'press' ? 5.1 : ctx.goal.type === 'flank' ? 4.4 : ctx.combat ? 1.35 : 5.2;
       let score = progress * (ctx.goal.routes?1.3:driveWeight) + facing - change + protection;
       if(ctx.goal.routes)score-=ctx.goal.depth[ctx.g.maze.cell(p)]*.85;
       score += aiming * 1.30 + opportunity * 2.25;
@@ -2259,7 +2470,13 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
         score += ctx.window.score(v, .48) * 3.1;
         if (line.length >= 8) score += ctx.window.score(line[7], .96) * 1.6;
       }
-      score -= peak * 1.20 + damage * .57 + exposure * .75;
+      const trade=ctx.goal.trade && opportunity>.54 && progress>0;
+      score -= (peak * 1.20 + damage * .57)*(trade?.09:1) + exposure * (pushing?.20:.75);
+      if(ctx.goal.gate){
+        const gate=ctx.goal.gate;
+        if(ctx.g.maze.visible(p,gate,TankArena.SHOT))score+=1.4*Math.cos(angleDiff(bearing(p,gate),p.a));
+        score-=Math.max(0,.68-dist(p,ctx.enemy))*4;
+      }
       // A dead opponent cannot score again. During the settlement window only
       // survival matters; accepting a shield hit is still worse than a clean exit.
       if (!ctx.enemy.alive) score -= damage * .6;
@@ -2303,8 +2520,9 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
 
     search(game, me, enemy, goal, shot, field, window = null) {
       const underFire = field.incoming();
-      const combat = !goal.routes && enemy.alive && shot?.viable &&
-        (['advance','intercept','press','close','peek'].includes(goal.type) || shot.value > .77 ||
+      const race = goal.race && !(shot?.kill > .65 && shot.impact < .55);
+      const combat = !race && goal.type !== 'beamCover' && !goal.routes && enemy.alive && shot?.viable &&
+        (['advance','intercept','press','close','peek','shieldPush','guardDrop','contain'].includes(goal.type) || shot.denial || shot.value > .77 ||
           (shot.seal && goal.type==='rotate'));
       const ctx = { g: game, me, enemy, goal, shot, field, underFire, combat, window };
       const root = this.root(me);
@@ -2330,7 +2548,16 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       }
       for(const route of goal.routes || [])consider(this.extend(ctx,root,route,field.steps));
 
-      if (underFire || best.peak > 2 || (combat && best.opportunity < .15)) {
+      if (field.compact) {
+        // Only extend the two most distinct starts through the next 0.48 s.
+        if (best.peak > 1 || underFire) {
+          for (const node of this.diversify(partial,2)) {
+            for (const drive of [-1,0,1]) {
+              for (const turn of [-1,0,1]) consider(this.extend(ctx,node,fixed(drive,turn),4));
+            }
+          }
+        }
+      } else if (underFire || best.peak > 2 || (combat && best.opportunity < .15)) {
         const crowded = game.bullets.length>18;
         const beam = this.diversify(partial, underFire && !crowded ? 5 : 3);
         const middle = [];
@@ -2347,7 +2574,8 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
         }
       }
       if (alternatives) {
-        const top=[...alternatives.values()].sort((a,b)=>b.score-a.score).slice(0,lure?7:4);
+        const finalists = field.compact ? 2 : lure ? 7 : 4;
+        const top=[...alternatives.values()].sort((a,b)=>b.score-a.score).slice(0,finalists);
         if(lure){
           for(const node of top)node.score+=this.pursuitTail(ctx,node);
           top.sort((a,b)=>b.score-a.score);
@@ -2355,7 +2583,8 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
         best=field.alternateMissileTarget ? field.missiles.audit(top.slice(0,4),field.alternateMissileTarget) : top[0];
       }
       const watching=!ctx.underFire && !ctx.combat && goal.watch && dist(me,goal.p)<.13;
-      this.last = watching ? aimDrive(0,bearing(me,goal.watch)) : best.first;
+      const planned = watching ? aimDrive(0,bearing(me,goal.watch)) : best.first;
+      this.last = lastDodge(ctx,planned);
       this.line = best.history;
       this.lastSafety = best.peak;
       return this.last;
@@ -2797,6 +3026,15 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       const gap = dist(me, foe);
       const ammo = 5 - game.count(me.id);
       const predicted = forecasts.length ? positionAt(forecasts[0].line, .52) : foe;
+      // Spend a shield advantage before the opponent recovers enough slots
+      // to strip it and fire again. The movement search still checks hazards.
+      const enemySpent = game.count(foe.id);
+      const canCatch = enemySpent === 5 && navigation.traffic &&
+        navigation.traffic.release(foe.id,.42) > Math.max(.45, (gap-.8)/2.02);
+      if (ammo >= 2 && !foe.item && gap < 5 && gap > .78 &&
+          ((me.item === 'shield' && enemySpent >= 3) || (canCatch && !me.item))) {
+        return this.toward(game,me,predicted,'close');
+      }
       const repeated = this.volleys.length >= 3 && game.time - this.started > 3.2;
       const mine = me.item === 'mine';
       const pressure = ammo >= 2 && game.time > 15 && !mine && !foe.rapid && foe.item !== 'laser';
@@ -2886,7 +3124,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
     return Math.hypot(x - part.dx * d, y - part.dy * d);
   }
 
-  function seekerRollout(game, me, foe, shot, cmd, forecast) {
+  function seekerRollout(game, me, foe, cmd, forecast) {
     const speed = 2.65;
     const step = .08;
     const tanks = game.tanks.map(t => ({ ...t }));
@@ -2894,7 +3132,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
     const enemy = tanks[foe.id];
     const projected = { maze: game.maze, tanks };
     const shell = {
-      x: me.x, y: me.y, dx: Math.cos(shot.a), dy: Math.sin(shot.a),
+      x: me.x, y: me.y, dx: Math.cos(me.a), dy: Math.sin(me.a),
       age: 0, life: 10, repath: 0, owner: me.id
     };
     let clear = false;
@@ -2943,12 +3181,12 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       this.lastBeamPose = null;
     }
 
-    guidedLaunch(game, me, foe, cmd, shot, forecast) {
+    guidedLaunch(game, me, foe, cmd, forecast) {
       if (!forecast) return false;
       if (game.time >= this.nextSeek || !this.seek ||
-          Math.abs(angleDiff(shot.a, this.seek.a)) > .12) {
-        const trial = seekerRollout(game, me, foe, shot, cmd, forecast);
-        this.seek = { a: shot.a, ...trial };
+          Math.abs(angleDiff(me.a, this.seek.a)) > .018 || dist(me,this.seek) > .045) {
+        const trial = seekerRollout(game, me, foe, cmd, forecast);
+        this.seek = { ...pose(me), ...trial };
         this.nextSeek = game.time + .08;
       }
       return !this.seek.unsafe && (this.seek.guided > .24 || this.seek.nearest < .47);
@@ -3005,6 +3243,10 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       }
       if (danger > .55 && me.item !== 'shield' && dist(me, foe) > 1.2) return false;
       const junction = game.maze.links[game.maze.cell(me)].length;
+      // Leave a trap on the approach instead of carrying it past a stronger pickup.
+      if (exit < .65 && dist(me, foe) > 2.5 && game.items.some(item =>
+        (item.kind === 'laser' || item.kind === 'shield') && dist(me,item) < 4 &&
+        item.until > game.time + dist(me,item) / 2.02)) return true;
       return audience > .13 || (dist(me, foe) < 2.5 && junction <= 3);
     }
 
@@ -3021,7 +3263,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
         return this.beams;
       }
       this.beams = [];
-      this.nextBeamCheck = game.time + .09;
+      this.nextBeamCheck = game.time + .04;
       this.lastBeamPose = { ...pose(foe), turn: input.turn || 0, aim: input.aim, turnRate };
       const length = Math.hypot(game.maze.cols, game.maze.rows) * 7;
       // Every ray has a legal firing time. Include the opponent moving the
@@ -3039,6 +3281,25 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       }
       const bins = new Map();
       this.beams.bins = bins;
+      // The enemy can fire halfway through our first movement segment.
+      // Respect its last observed steering input and the arena turn limit.
+      const sweep=this.beams.sweep=[];
+      const origin={...foe};
+      for(let tick=1;tick<=14;tick++){
+        game.move(origin,input,TankArena.STEP);
+        if(tick!==1 && tick%3)continue;
+        const path=flight(game.maze,origin,origin.a,length,0,6);
+        const rays=[];
+        for(const leg of path){
+          if(leg.bounced && pointToRay(origin,leg)<BODY){
+            const at=(origin.x-leg.x)*leg.dx+(origin.y-leg.y)*leg.dy;
+            rays.push({...leg,end:leg.start+clamp(at,0,leg.end-leg.start)});
+            break;
+          }
+          rays.push(leg);
+        }
+        sweep.push({fraction:tick*TankArena.STEP/H,rays});
+      }
       for (const ray of rays) {
         const {origin,angle,earliest,weight} = ray;
         const path = flight(game.maze, origin, angle, length, 0, 6);
@@ -3068,6 +3329,18 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
         }
       }
       return this.beams;
+    }
+
+    static sweepRisk(from,to,samples){
+      let worst=0;
+      for(const {fraction,rays} of samples){
+        const p={x:from.x+(to.x-from.x)*fraction,y:from.y+(to.y-from.y)*fraction};
+        for(const ray of rays){
+          const gap=pointToRay(p,ray);
+          if(gap<BODY+.065)worst=Math.max(worst,(BODY+.065-gap)*155);
+        }
+      }
+      return worst;
     }
 
     static beamRisk(point, paths, step) {
@@ -3569,6 +3842,90 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       return best;
     }
 
+    // A turn at a junction is sensitive to a few ticks of steering. Check
+    // the actual buttons at 120 Hz, using copies of every actor. Keep the
+    // first part of a verified turn so successive replans do not cancel it.
+    isolated(source,field){
+      return !field.compact && this.seeds.length===1 && !this.foe.rapid && !field.laser &&
+        !this.game.bullets.some(b=>b!==source && dist(b,this.me)<2.8) &&
+        (!this.foe.alive || dist(this.me,this.foe)>=2.1);
+    }
+
+    committed(goal,field,previous){
+      return previous?.source===goal.missile && previous.until>this.game.time &&
+        previous.commands.length && this.isolated(goal.missile,field);
+    }
+
+    roundCorner(goal,field,planned){
+      const g=this.game,source=goal.missile,dt=TankArena.STEP;
+      if(!this.isolated(source,field))return null;
+      const gap=dist(source,this.me);
+      if(gap>3.9 || source.life-source.age<.12)return null;
+      const m=g.maze,options=[{move:planned}];
+      const seen=new Set();
+      for(const r of goal.routes){
+        const p=r.points[0],q=r.points[1]||p;
+        const key=[p.x,p.y,q.x,q.y].join('/');
+        if(seen.has(key))continue;
+        seen.add(key);
+        options.push(r);
+        if(options.length>=8)break;
+      }
+      // Try slipping perpendicular to the lock at the mouth of a corridor.
+      for(const drive of [-1,1])for(const turn of [-1,1])options.push({move:{drive,turn},curve:true});
+      const trial=Object.create(g);
+      let best=null;
+      for(const r of options){
+        trial.tanks=g.tanks.map(t=>({...t}));
+        const self=trial.tanks[this.me.id],foe=trial.tanks[this.foe.id];
+        const b={...source},index=g.tanks.indexOf(b.target);
+        if(index>=0)b.target=trial.tanks[index];
+        let victim=null;
+        trial.hit=t=>{victim=t;};
+        let at=0,score=0,bank=-1,shadow=0;
+        const commands=[];
+        const duration=Math.min(2.45,b.life-b.age);
+        for(let n=0;n*dt<duration;n++){
+          let move=r.move;
+          if(r.points){
+            while(at<r.points.length-1 && dist(self,r.points[at])<.23)at++;
+            const p=r.points[at],a=bearing(self,p);
+            const reverse=Math.abs(angleDiff(a,self.a))>Math.PI/2;
+            move={drive:reverse?-1:1,a:reverse?a+Math.PI:a};
+          }else if(r.curve && n>=46)move={drive:r.move.drive,turn:0};
+          const cmd=TankManeuver.commandFor(move,self,dt);
+          g.move(self,cmd,dt);
+          if(n<40)commands.push(cmd);
+          const time=(n+1)*dt;
+          if(this.forecast?.length)Object.assign(foe,TankTactics.positionAt(this.forecast,time));
+          if(n%6===0){
+            const step=Math.min(field.steps-1,Math.floor(time/H));
+            if(field.minesAt(self,self)>5 || (time<field.steps*H && field.crossings(self,self,step)>6)){
+              score-=100;break;
+            }
+            score-=field.gunLane(self,step)*.09;
+          }
+          b.age+=dt;
+          if(b.age>=b.life){score+=18;break;}
+          this.guide(b,self,foe,dt);
+          const dx=b.dx,dy=b.dy;
+          TankArena.Game.prototype.trace.call(trial,b,b.speed*dt,4);
+          if(victim===self){score-=45-13*time;break;}
+          if(b.gone){score+=18;break;}
+          if(b.targetId!==self.id){score+=3*dt;continue;}
+          if(dx!==b.dx || dy!==b.dy)bank=time;
+          const d=dist(b,self);
+          const away=(b.x-self.x)*b.dx+(b.y-self.y)*b.dy>0;
+          if(b.liveTarget===-1 && d>.50)shadow+=dt;
+          if(away && time-bank<.5 && d>.5)score+=4*dt;
+          if(n%6===0)score+=.05*(Math.min(d,3)-Math.max(0,.52-d)*6);
+        }
+        score+=2.7*shadow-.45*goal.depth[m.cell(self)];
+        if(!best || score>best.score)best={score,commands,source,until:g.time+.30};
+      }
+      return best?.score>0 ? best:null;
+    }
+
     verifyLockedPath(source,line){
       // Replay only the closest locked missile on finalists. Use the live
       // wall reflection and hit order at 120 Hz, on isolated actor copies.
@@ -3657,6 +4014,22 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
           if (shell.age>=shell.life) {
             shell.done=true;
             continue;
+          }
+          // Before activation, favor positions that put another tank closer
+          // at lock time. Project the remaining bounces, not a straight ray.
+          if (shell.owner === this.me.id && this.foe.alive &&
+              shell.age < SEEKER_DELAY && shell.age > SEEKER_DELAY-.52 && n === 1) {
+            const until = SEEKER_DELAY - shell.age + dt;
+            if (!shell.activation) {
+              const length = shell.speed * until;
+              const path = flight(this.game.maze,shell,Math.atan2(shell.dy,shell.dx),length,SHOT,6);
+              shell.activation = along(path,length);
+            }
+            if (shell.activation) {
+              const rival = forecast?.length ? TankTactics.positionAt(forecast,step*H+until) : this.foe;
+              const margin = dist(shell.activation,b)-dist(shell.activation,rival);
+              risk = Math.max(risk,clamp(.5-margin,0,2)*4);
+            }
           }
           if (shell.liveTarget >= 0) shell.target = shell.liveTarget === this.me.id ? b :
             shell.liveTarget===this.foe.id ? d : this.game.tanks[shell.liveTarget];
@@ -4069,7 +4442,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       const ammo=5-game.count(me.id), armed=me.item && me.item!=='shield';
       const hazard=foe.item==='laser' || foe.rapid || field.missiles.seeds.length ||
         game.mines.some(m=>m.armed && dist(me,m)<1.05);
-      if (hazard || normal.type==='pickup' ||
+      if (hazard || normal.type==='pickup' || normal.type==='close' ||
           (!this.peek && shot?.kill>.70 && shot.impact<.58)) {
         this.order=null;
         this.peek=null;
@@ -4149,8 +4522,14 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       return {type:staging?'stage':'rotate',p:next,target:this.order.p,watch};
     }
 
-    seal(game,me,foe,forecasts,gun,direct) {
-      if (!this.active || !foe.alive || !forecasts.length || (me.item && me.item!=='shield') ||
+    seal(game,me,foe,forecasts,gun,direct,atlas=null) {
+      // A branch with a single way back out can be sealed before a long
+      // stalemate develops. Cover the escape, leaving the blind leg open.
+      const cell=game.maze.cell(foe);
+      const funnel=atlas && !this.active && !atlas.depth[game.maze.cell(me)] &&
+        dist(me,foe)<4.5 && game.count(me.id)<=2 && !foe.item &&
+        (atlas.depth[cell] || game.maze.links[cell].some(id=>atlas.depth[id]));
+      if ((!this.active && !funnel) || !foe.alive || !forecasts.length || (me.item && me.item!=='shield') ||
           game.count(me.id)>3 || direct?.kill>.80 || direct?.followup || game.time<this.nextSeal) return direct;
       this.nextSeal=game.time+.19;
       const maze=game.maze, originCell=maze.cell(foe);
@@ -4162,6 +4541,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       });
       let best=direct;
       for (const exit of this.exits(game,foe,forecasts).slice(0,2)) {
+        if(funnel && atlas.depth[exit.id]>atlas.depth[cell])continue;
         if (exit.support<.22 || dist(me,exit.p)>5.6) continue;
         const uncovered=[];
         for (const f of forecasts) {
@@ -4419,6 +4799,327 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
 
 </script>
 <script>
+/* Decisions about contested pickups and corridor exits for the hard pilot.
+   The only live outputs are objectives, proposed shots and ordinary buttons. */
+(function(global){
+  'use strict';
+  const {BODY,SHOT,STEP,dist,angleDiff,clamp}=TankArena;
+  const {H,TURN,SPEED,bearing,routeInfo,walkable,positionAt}=TankTactics;
+  const priority={laser:6,shield:4.8,triple:3.8,seeker:3.6,frag:3.5,rapid:3.2,mine:1.6};
+  const distanceToPickup=.34;
+  const turnTime=(t,p)=>Math.abs(angleDiff(bearing(t,p),t.a))/TURN;
+  const arrival=(atlas,t,p)=>Math.max(0,atlas.eta(t,p)-distanceToPickup/2.02);
+  const actionable=t=>t.alive && !t.item;
+  function route(game,me,p){
+    return routeInfo(game.maze,me,p,game.mines.filter(m=>m.armed)).next;
+  }
+
+  class Contest {
+    // A nearby, loaded opponent takes precedence over a distant runner.
+    // Use the previous input of the selected seat just as in Game.step.
+    focus(g,me,foe){
+      if(!g.previousCommands || g.tanks.length<3 || !g.items.length ||
+         foe.item==='laser' || dist(me,foe)<2.1 || me.rapid)return foe;
+      let best=foe,score=0;
+      for(const item of g.items){
+        if(priority[item.kind]<3.5)continue;
+        for(const t of g.tanks){
+          if(t===me || !actionable(t) || dist(t,item)>2.5 || !g.maze.visible(t,item,BODY))continue;
+          const motion=g.previousCommands[t.id];
+          const closing=motion.drive*Math.cos(angleDiff(bearing(t,item),t.a));
+          if(closing<.4 && dist(t,item)>.68)continue;
+          if(!g.maze.visible(me,t,SHOT) && !g.maze.visible(me,item,SHOT))continue;
+          const value=priority[item.kind]-dist(t,item)-.18*dist(me,t);
+          if(value>score){best=t;score=value;}
+        }
+      }
+      return best;
+    }
+
+    inspect(g,me,foe,nav,forecasts,input){
+      if(!foe.alive || !g.items.length)return null;
+      const atlas=nav.atlas;
+      let best=null;
+      for(const item of g.items){
+        const mine=arrival(atlas,me,item);
+        const remaining=item.until-g.time;
+        let rival=Infinity,runner=null;
+        for(const t of g.tanks){
+          if(t===me || !actionable(t))continue;
+          const eta=arrival(atlas,t,item);
+          if(eta<rival){runner=t;rival=eta;}
+        }
+        if(Math.min(mine,rival)+.05>=remaining)continue;
+        const premium=item.kind==='laser' || item.kind==='shield';
+        const lead=rival-mine;
+        const rush=runner===foe && rival<2.25 && rival<remaining &&
+          (rival<.23 || forecasts.some(f=>f.weight>.12 &&
+            dist(positionAt(f.line,.46),item)+.27<dist(foe,item)) ||
+            (input.drive||0)*Math.cos(angleDiff(bearing(foe,item),foe.a))>.6);
+        const candidate=me.item==='shield' && item.kind==='shield' ||
+          me.item && me.item!=='laser' && item.kind==='laser';
+        const swap=candidate && !me.rapid && !(me.item==='shield' && g.count(me.id)>=5) &&
+          !(this.deferred===item && this.retry>g.time) && mine<(item.kind==='laser'?2.4:1.25) &&
+          mine+.55<remaining && lead>(me.item==='shield'?.55:.31) &&
+          !g.mines.some(m=>m.armed && dist(m,item)<.9 && g.maze.visible(m,item)) &&
+          nav.traffic.risk(item,mine+.15,.25)<.33;
+        const deny=rush && (me.item || lead<-.10) && (premium || priority[item.kind]>=3.2 || me.item==='laser');
+        if(!swap && !deny)continue;
+        const value=priority[item.kind]+(swap?1.5-mine:1-rival)+Number(rush && rival<.65);
+        if(!best || value>best.value)best={item,mine,rival,runner,swap,deny,value};
+      }
+      return best;
+    }
+
+    // Cover the path to the near edge of the pickup, never assume that the
+    // opponent will stop at its center. Match shell arrival to the crossing.
+    block(g,me,foe,nav,forecasts,gun,shot,race){
+      if(!race?.deny || race.swap || (me.item && me.item!=='shield') ||
+          g.count(me.id)>=4 || shot?.kill>.68 || race.rival<.14)return shot;
+      const {item,rival}=race;
+      if(nav.traffic.risk(item,rival,.18,me.id)>.52)return shot;
+      const path=route(g,foe,item);
+      const guesses=[bearing(me,item),bearing(me,path),me.a];
+      const contenders=forecasts.filter(f=>dist(positionAt(f.line,rival),item)<.72);
+      if(!contenders.length)return shot;
+      for(const f of contenders.slice(0,3))guesses.push(bearing(me,positionAt(f.line,Math.max(.10,rival-.13))));
+      let best=shot;
+      for(const a of new Set(guesses)){
+        const delay=Math.abs(angleDiff(a,me.a))/TURN;
+        if(delay>Math.min(.48,rival))continue;
+        const test=gun.lane(g,me,forecasts,a,null);
+        let mass=0,first=Infinity;
+        for(const f of contenders){
+          const hit=TankShotGeometry.crossing(f.line,test.path,SPEED,Math.min(2.1,rival+.09-delay),delay).contact;
+          if(!Number.isFinite(hit) || hit+.18>=test.selfTime)continue;
+          first=Math.min(first,hit);
+          mass+=f.weight;
+        }
+        if(mass<.19 || test.value<.16)continue;
+        const value=test.value+.45*mass,rank=value-.20*delay;
+        if(!best || rank>best.rank)best={...test,weapon:null,a,value,rank,impact:first,seal:true,denial:true,viable:true};
+      }
+      return best;
+    }
+
+    objective(g,me,foe,nav,shot,race,field){
+      if(!race || me.rapid || shot?.kill>.74 && shot.impact+turnTime(me,foe)<.38)return null;
+      const {item,rival,swap,mine}=race;
+      if(swap){
+        const close=dist(me,item)<.30;
+        if(close && (field.incoming() || dist(me,foe)<1.65))return null;
+        const plan=this.approach;
+        if(plan?.item!==item || mine<plan.best-.09 || g.time>plan.at+3){
+          this.approach={item,best:mine,at:g.time};
+        }else if(g.time>plan.at+1.45){
+          this.deferred=item;this.retry=g.time+3;this.approach=null;
+          return null;
+        }
+        return {type:'exchange',target:item,p:route(g,me,item),race:true};
+      }
+      const hit=shot?.viable && shot.kill>.35 && shot.impact+Math.abs(angleDiff(shot.a,me.a))/TURN<rival+.06;
+      if(hit || shot?.denial)return null;
+      if(rival<.70 && me.item!=='shield' && me.item!=='laser'){
+        const safe=nav.refuge(g,me,foe).target;
+        return {type:'breakSight',target:safe,p:route(g,me,safe),race:true};
+      }
+      if(!me.item && g.count(me.id)>=4)return null;
+      const m=g.maze,atlas=nav.atlas,here=m.cell(me);
+      let post=null;
+      for(const cell of atlas.options(here,3)){
+        const p=cell===here?me:atlas.centers[cell];
+        if(!m.visible(p,item,SHOT) || dist(p,item)<.65 || atlas.depth[cell]>1)continue;
+        const eta=atlas.eta(me,p);
+        const fireTime=Math.max(eta,turnTime(me,item))+(me.item==='laser'?0:dist(p,item)/SPEED);
+        if(fireTime>rival+.16 || nav.traffic.risk(p,eta,.18)>.45)continue;
+        const cost=fireTime+nav.enemyPressure(g,foe,p)*.37+.28*atlas.depth[cell];
+        if(!post || cost<post.cost)post={cost,p};
+      }
+      if(!post)return null;
+      return {type:'guardDrop',target:item,p:route(g,me,post.p),watch:item};
+    }
+
+    // Test a return against the arena collision code on copies. Keep a
+    // short flight so leaving the item or a second impact is unlikely.
+    bank(g,me){
+      const trial=Object.create(g);
+      trial.tanks=g.tanks.map(t=>({...t}));
+      const self=trial.tanks[me.id];
+      let victim;
+      trial.hit=t=>{victim=t;};
+      const choices=[0,Math.PI/2,Math.PI,-Math.PI/2];
+      choices.sort((a,b)=>Math.abs(angleDiff(a,me.a))-Math.abs(angleDiff(b,me.a)));
+      let best=null;
+      for(const a of choices){
+        const time=Math.abs(angleDiff(a,me.a))/TURN;
+        if(best && time>=best.duration)continue;
+        victim=null;
+        const b={x:me.x,y:me.y,dx:Math.cos(a),dy:Math.sin(a),armed:false,kind:'regular',owner:me.id};
+        let length=0;
+        trial.trace(b,SPEED*.34,4,(x,y,u,v)=>{length+=Math.hypot(u-x,v-y);});
+        if(victim!==self || !b.armed)continue;
+        const duration=time+length/SPEED+2*STEP;
+        if(!best || duration<best.duration)best={a,duration};
+      }
+      return best;
+    }
+
+    allowTrade(g,me,item,duration){
+      if(!g.items.includes(item) || item.until<=g.time+duration+.12 || dist(me,item)>.315)return false;
+      for(const t of g.tanks){
+        if(t===me || !t.alive)continue;
+        if(dist(t,item)<.34+2.02*(duration+.32) || dist(t,me)<1.65)return false;
+        if(!g.maze.visible(t,me,SHOT))continue;
+        if(t.item==='laser' || t.rapid || (t.item || g.count(t.id)<5) &&
+           turnTime(t,me)+dist(t,me)/SPEED<duration+.31)return false;
+      }
+      if(g.bullets.some(b=>!b.gone && dist(me,b)<BODY+SHOT+.2+(duration+.28)*b.speed))return false;
+      return !g.mines.some(m=>dist(me,m)<1 && g.maze.visible(m,me));
+    }
+
+    // Override only the buttons for a validated exchange, never inventory,
+    // projectiles, cooldowns, tank poses or the live pickup list.
+    buttons(g,me,foe,cmd,gun,forecasts,dt){
+      if(!foe.alive || !g.items.length)return false;
+      if(!me.item){
+        // Movement and pickup precede firing. A queued tap for the previous
+        // weapon must not discharge the new one on the collection tick.
+        if(!g.items.some(p=>dist(me,p)<distanceToPickup+dt*2.02))return false;
+        const next={...me};g.move(next,cmd,dt);
+        return g.items.some(p=>dist(next,p)<distanceToPickup);
+      }
+      if(this.returning && !this.returning.shell && this.returning.until>g.time){
+        this.returning.shell=g.bullets.find(b=>b.owner===me.id && b.kind==='regular' && b.age<=dt+.00001);
+      }
+      if(this.returning && me.item==='shield' && this.returning.until>g.time &&
+         g.items.includes(this.returning.item) && dist(me,this.returning.item)<.33 &&
+         !g.bullets.some(b=>b!==this.returning.shell && dist(b,me)<1.25)){
+        cmd.drive=cmd.turn=0;
+        return true;
+      }
+      const item=this.exchange;
+      if(!item || me.rapid || !g.items.includes(item))return false;
+      const distance=dist(me,item);
+      if(distance>.13 && distance<1.36 && walkable(g.maze,me,item) &&
+         !g.bullets.length && !g.mines.length &&
+         g.tanks.every(t=>t===me || !t.alive || dist(t,me)>3.4 && !g.maze.visible(t,me,SHOT))){
+        const a=bearing(me,item),reverse=Math.abs(angleDiff(a,me.a))>Math.PI/2;
+        const delta=angleDiff(reverse?a+Math.PI:a,me.a);
+        cmd.turn=clamp(delta/(TURN*dt),-1,1);
+        cmd.drive=Math.abs(delta)>.28?0:reverse?-1:1;
+        return true;
+      }
+      if(!this.allowTrade(g,me,item,.05))return false;
+      if(me.item==='shield'){
+        if(g.count(me.id)>=5)return false;
+        const bank=this.bank(g,me);
+        if(!bank || !this.allowTrade(g,me,item,bank.duration))return false;
+        cmd.drive=0;
+        const angle=angleDiff(bank.a,me.a);
+        cmd.turn=clamp(angle/(TURN*dt),-1,1);
+        if(Math.abs(angle)<=TURN*dt && g.time>=gun.nextTap){
+          cmd.press=1;cmd.held=true;
+          gun.nextTap=g.time+bank.duration+.09;
+          this.returning={item,until:g.time+bank.duration+.04};
+        }
+        return true;
+      }
+      if(me.item==='laser' || item.kind!=='laser' || g.time<gun.nextTap)return false;
+      const still={turn:0,drive:0};
+      const weapon=me.item;
+      if(['triple','frag','seeker'].includes(weapon)){
+        const test={weapon,kill:0,impact:Infinity};
+        const safe=t=>weapon==='seeker'?gun.ordnance.guidedLaunch(g,t,foe,still,forecasts[0]):
+          gun.canEscape(g,t,t,still,test,foe) &&
+          (weapon!=='frag' || gun.fragmentClear(g,t,foe,still,test));
+        if(this.aim?.item!==item || this.aim.weapon!==weapon || this.aim.until<=g.time){
+          const angles=[me.a,bearing(me,foe),...Array.from({length:12},(_,i)=>i*Math.PI/6)];
+          angles.sort((a,b)=>Math.abs(angleDiff(a,me.a))-Math.abs(angleDiff(b,me.a)));
+          const a=angles.find(a=>safe({...me,a}));
+          this.aim={item,weapon,a,until:g.time+(a===undefined?.24:.9)};
+        }
+        if(this.aim.a===undefined)return false;
+        const delta=angleDiff(this.aim.a,me.a);
+        if(!this.allowTrade(g,me,item,Math.abs(delta)/TURN+.04))return false;
+        if(Math.abs(delta)>.002){
+          cmd.drive=0;cmd.turn=clamp(delta/(TURN*dt),-1,1);
+          return true;
+        }
+        if(!safe(me)){this.aim=null;return false;}
+      }
+      cmd.drive=cmd.turn=0;
+      cmd.press=1;cmd.held=true;
+      if(weapon==='rapid')gun.burstUntil=g.time;
+      gun.nextTap=g.time+.13;
+      return true;
+    }
+
+    // Find the one outward route of a blind branch. A corridor with two
+    // exits is not a trap, even when one of its walls turns a right angle.
+    pocket(g,nav,t){
+      const atlas=nav.atlas,m=g.maze,cell=m.cell(t);
+      if(!atlas.depth[cell])return null;
+      let gate=cell,inside=cell;
+      for(let n=0;n<4 && atlas.depth[gate];n++){
+        const next=m.links[gate].find(k=>atlas.depth[k]<atlas.depth[gate]);
+        if(next===undefined)return null;
+        inside=gate;gate=next;
+      }
+      const a=atlas.centers[inside],b=atlas.centers[gate];
+      return {mouth:b,threshold:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},gate};
+    }
+
+    pressure(g,me,foe,nav,normal,shot,forecasts,field){
+      if(!foe.alive || normal.type==='pickup' || foe.item==='laser' || foe.rapid ||
+          field.missiles.seeds.length || me.rapid ||
+          me.item!=='shield' && shot?.kill>.78 && shot.impact<.42)return normal;
+      const m=g.maze,atlas=nav.atlas,here=m.cell(me),there=m.cell(foe);
+      const gap=dist(me,foe),ammo=5-g.count(me.id);
+      if(gap>5 || gap<.77 || atlas.range(here,there)>7)return normal;
+      const safe=p=>field.minesAt(p,p)<2 && nav.traffic.risk(p,dist(me,p)/2.02,.20)<.36;
+      const retreat=this.pocket(g,nav,me);
+      if(retreat && !atlas.depth[there] && dist(foe,retreat.mouth)<3.4 &&
+          me.item!=='laser' && me.item!=='shield' && atlas.eta(me,retreat.threshold)+.14<atlas.eta(foe,retreat.threshold)){
+        const p=route(g,me,retreat.mouth);
+        if(safe(p) && nav.enemyPressure(g,foe,p)<.64)
+          return {type:'leavePocket',p,target:retreat.mouth,watch:foe,race:true};
+      }
+      if(me.item && me.item!=='shield' && me.item!=='laser' || ammo<2 && me.item!=='laser')return normal;
+      const trap=this.pocket(g,nav,foe);
+      if(trap && !atlas.depth[here] && !field.incoming() && foe.item!=='shield' &&
+          atlas.eta(me,trap.mouth)<atlas.eta(foe,trap.mouth)+.34){
+        const aim=m.visible(me,foe,SHOT)?foe:trap.threshold;
+        const p=route(g,me,trap.mouth);
+        if(safe(p) && (me.item || nav.enemyPressure(g,foe,p)<.68))
+          return {type:'contain',target:trap.mouth,p,watch:aim,gate:trap.threshold};
+      }
+      if(me.item!=='shield' || foe.item || gap>3.55 || !m.visible(me,foe,SHOT) || ammo<2)return normal;
+      const at=positionAt(forecasts[0].line,.32);
+      if(turnTime(me,at)>.39 || gameHasVolley(g,me))return normal;
+      // Stop short of overlap. Pin the opponent against the branch, keeping
+      // the way back open in case the first hit removes the shield.
+      const d=dist(me,at),f=clamp(1-.70/Math.max(.01,d),0,1);
+      const p={x:me.x+(at.x-me.x)*f,y:me.y+(at.y-me.y)*f};
+      if(!walkable(m,me,p) || field.minesAt(me,p)>1 || atlas.depth[m.cell(p)]>atlas.depth[here])return normal;
+      const trade=g.tanks.length===2 && !g.mines.length && shot?.kill>.72 && shot.impact<.5 &&
+        (g.count(foe.id)===5 || turnTime(foe,me)>.45);
+      return {type:'shieldPush',p,target:at,watch:at,trade};
+    }
+  }
+
+  function gameHasVolley(g,me){
+    let count=0;
+    for(const b of g.bullets){
+      if(b.gone || dist(me,b)>3.2)continue;
+      if(b.kind==='frag' || b.kind==='rapid' || ++count>1)return true;
+    }
+    return false;
+  }
+  global.TankContest=Contest;
+})(globalThis);
+
+</script>
+<script>
 /* Hard difficulty controller. No module here receives a mutable simulation
    clone to advance the game with: decisions end as drive, turn, press and held. */
 (function (global) {
@@ -4440,6 +5141,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       this.engagement = new TankEngagement();
       this.salvo = new TankSalvoPlanner();
       this.duel = new TankDuelPlanner();
+      this.contest = new TankContest();
       this.nextThink = 0;
       this.lastWorld = null;
       this.plan = { drive: 0, turn: 0 };
@@ -4454,6 +5156,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       if (prev.empty !== (game.count(me.id)===5)) return true;
       if (prev.alive !== foe.alive || prev.item !== me.item || prev.enemyItem !== foe.item) return true;
       if (prev.drops !== game.items.length || prev.mineCount !== game.mines.length) return true;
+      if (foe.alive && dist(me,foe) < 1.65 && (input.press || input.edges?.includes(true))) return true;
       if (game.time - prev.time < .025) return false;
       if (dist(me, foe) < 6 && (input.press || input.edges?.includes(true))) return true;
       const newest = game.bullets.at(-1);
@@ -4497,28 +5200,50 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       this.attack = this.counterplay.refine(game, me, foe, input, this.forecasts,
         this.weapons.finalists || [], this.attack);
       this.attack = this.salvo.select(game, me, foe, this.forecasts, this.weapons, this.attack);
-      this.attack = this.duel.seal(game,me,foe,this.forecasts,this.weapons,this.attack);
+      this.attack = this.duel.seal(game,me,foe,this.forecasts,this.weapons,this.attack,this.navigation.atlas);
+      const race=this.contest.inspect(game,me,foe,this.navigation,this.forecasts,input);
+      this.attack=this.contest.block(game,me,foe,this.navigation,this.forecasts,this.weapons,this.attack,race);
       const normal = this.navigation.select(game, me, foe, this.forecasts, this.attack);
       const usual = this.engagement.objective(game, me, foe, this.navigation, normal,
         this.forecasts, this.attack, visible);
       const guided = game.bullets.some(b => b.kind === 'seeker' && dist(me,b) < 6.8);
-      const field = new TankThreatField(game, me, foe, input, this.forecasts, guided ? 16 : 12);
+      const steps = guided ? (game.bullets.length > 18 ? 8 : 16) : 12;
+      const field = new TankThreatField(game, me, foe, input, this.forecasts, steps);
       field.alternateMissileTarget=field.missiles.alternative(this.forecasts);
       field.beams = this.weapons.ordnance.beamPaths(game, foe, this.forecasts[0]?.line, input);
-      const defense=this.navigation.defensiveGoal(game,me,foe,this.forecasts,field);
-      const goal = defense || this.duel.goal(game,me,foe,usual,this.navigation,this.attack,this.forecasts,field);
-      const window = defense ? null : new TankAttackWindow(game, me, foe, this.forecasts);
-      this.plan = this.movement.search(game, me, foe, goal, this.attack, field, window);
+      let defense=this.navigation.defensiveGoal(game,me,foe,this.forecasts,field);
+      if (defense?.type === 'keepDistance' && usual.race &&
+          dist(me,usual.target) < 2.1 && dist(me,foe) > dist(me,usual.target) + .85 &&
+          !field.incoming()) defense = null;
+      const threat=race?.deny && !race.swap && race.item.kind==='laser' && race.rival<1.08 &&
+        !(this.attack?.kill>.68 && this.attack.impact+Math.abs(angleDiff(this.attack.a,me.a))/TankTactics.TURN<race.rival);
+      const cover = defense?.type === 'evadeSeeker' ? null : this.navigation.beamCover(game,me,foe,threat?race.item:null);
+      let goal = cover || defense || this.contest.objective(game,me,foe,this.navigation,this.attack,race,field);
+      if(!goal){
+        const tactic=this.duel.goal(game,me,foe,usual,this.navigation,this.attack,this.forecasts,field);
+        goal=this.contest.pressure(game,me,foe,this.navigation,tactic,this.attack,this.forecasts,field);
+      }
+      this.contest.exchange=goal.type==='exchange'?goal.target:null;
+      const window = defense || cover || goal.race ? null : new TankAttackWindow(game, me, foe, this.forecasts);
+      const turning=goal.type==='evadeSeeker';
+      const follow=turning && field.missiles.committed(goal,field,this.corner);
+      if(!follow){
+        this.plan = this.movement.search(game, me, foe, goal, this.attack, field, window);
+        this.corner=turning ? field.missiles.roundCorner(goal,field,this.plan):null;
+      }
       this.intent = goal.type;
       this.lastWorld = this.snapshot(game, me, foe, input);
-      const close = dist(me, foe) < 3.6;
-      this.nextThink = game.time + (close || field.incoming() ? .064 : .095);
+      const gap = dist(me, foe);
+      this.nextThink = game.time + (foe.alive && (gap < 1.55 || field.laser) ? .033 :
+        gap < 3.6 || field.incoming() ? .064 : .095);
     }
 
     control(game, dt, input = idle(), foe = game.opponent(this.id)) {
       const cmd = idle();
       const me = game.tanks[this.id];
       if (!me.alive) return cmd;
+      const focus=this.contest.focus(game,me,foe);
+      if(focus!==foe){foe=focus;input=game.previousCommands[foe.id];}
       if(this.targetId!==undefined && this.targetId!==foe.id){
         this.model=new TankOpponentModel();
         this.duel=new TankDuelPlanner();
@@ -4537,10 +5262,15 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       if (game.time >= this.nextThink || this.invalidate(game, me, foe, input)) {
         this.decide(game, me, foe, input);
       }
-      const motion = commandFor(this.plan, me, dt);
+      const motion = this.corner?.commands.shift() || commandFor(this.plan, me, dt);
       cmd.drive = motion.drive;
       cmd.turn = motion.turn;
+      if(this.contest.buttons(this.scene.world,me,foe,cmd,this.weapons,this.forecasts,dt))return cmd;
       const policy = this.engagement.firePolicy(game, me, foe, this.attack);
+      if(this.intent==='shieldPush' && me.item==='shield' && game.count(me.id)<3){
+        policy.interval=Math.min(policy.interval,.125);
+        policy.threshold-=.07;
+      }
       this.weapons.trigger(this.scene.world, me, foe, dt, cmd, this.attack, this.forecasts, policy, input, this.duel);
       this.salvo.notify(game, this.weapons, this.attack);
       return cmd;
@@ -4548,6 +5278,2150 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
   }
 
   global.ExpertPilot = ExpertPilot;
+})(globalThis);
+
+</script>
+<script>
+// Generated by tools/import-wolf.cjs. Only change the bridge in wolf.js.
+(function(global){
+'use strict';
+const MAXDEADENDPENALTY=5;
+let reachableIndex;
+const _root={set reachableIndex(value){reachableIndex=value;},get reachableIndex(){return reachableIndex;}};
+function calcReachable(maze, startx, starty)
+{
+   _root.reachableIndex = new Array(maze.length);
+   var _loc6_ = 0;
+   while(_loc6_ < maze.length)
+   {
+      _root.reachableIndex[_loc6_] = new Array(maze[_loc6_].length);
+      _loc6_ = _loc6_ + 1;
+   }
+   var _loc4_ = new Array();
+   var _loc7_ = new Array();
+   var _loc5_ = new Array();
+   _loc5_.push({x:startx,y:starty});
+   var _loc2_;
+   while(_loc5_.length > 0)
+   {
+      _loc2_ = _loc5_.pop();
+      reachableIndex[_loc2_.x][_loc2_.y] = _loc7_.length;
+      _loc7_.push(_loc2_);
+      _loc4_[_loc2_.x + _loc2_.y * maze.length] = true;
+      if(maze[_loc2_.x][_loc2_.y][2] == 0 && _loc2_.x > 0)
+      {
+         if(_loc4_[_loc2_.x - 1 + _loc2_.y * maze.length] == undefined)
+         {
+            _loc4_[_loc2_.x - 1 + _loc2_.y * maze.length] = true;
+            _loc5_.push({x:_loc2_.x - 1,y:_loc2_.y});
+         }
+      }
+      if(maze[_loc2_.x + 1][_loc2_.y][2] == 0 && _loc2_.x < maze.length - 1)
+      {
+         if(_loc4_[_loc2_.x + 1 + _loc2_.y * maze.length] == undefined)
+         {
+            _loc4_[_loc2_.x + 1 + _loc2_.y * maze.length] = true;
+            _loc5_.push({x:_loc2_.x + 1,y:_loc2_.y});
+         }
+      }
+      if(maze[_loc2_.x][_loc2_.y - 1][1] == 0 && _loc2_.y > 0)
+      {
+         if(_loc4_[_loc2_.x + (_loc2_.y - 1) * maze.length] == undefined)
+         {
+            _loc4_[_loc2_.x + (_loc2_.y - 1) * maze.length] = true;
+            _loc5_.push({x:_loc2_.x,y:_loc2_.y - 1});
+         }
+      }
+      if(maze[_loc2_.x][_loc2_.y][1] == 0 && _loc2_.y < maze[_loc2_.x].length - 1)
+      {
+         if(_loc4_[_loc2_.x + (_loc2_.y + 1) * maze.length] == undefined)
+         {
+            _loc4_[_loc2_.x + (_loc2_.y + 1) * maze.length] = true;
+            _loc5_.push({x:_loc2_.x,y:_loc2_.y + 1});
+         }
+      }
+   }
+   return _loc7_;
+}
+function findDeadEnds(maze, reachable)
+{
+   var _loc2_ = new Array(maze.length);
+   var _loc6_ = 0;
+   while(_loc6_ < _loc2_.length)
+   {
+      _loc2_[_loc6_] = new Array(maze[_loc6_].length);
+      _loc6_ = _loc6_ + 1;
+   }
+   var _loc8_ = new Array();
+   _loc6_ = 0;
+   while(_loc6_ < reachable.length)
+   {
+      _loc8_.push(reachable[_loc6_]);
+      _loc2_[reachable[_loc6_].x][reachable[_loc6_].y] = 0;
+      _loc6_ = _loc6_ + 1;
+   }
+   var _loc1_;
+   var _loc7_;
+   var _loc5_;
+   var _loc4_;
+   while(_loc8_.length > 0)
+   {
+      _loc1_ = _loc8_.pop();
+      if(!_loc2_[_loc1_.x][_loc1_.y])
+      {
+         _loc5_ = 0;
+         _loc4_ = MAXDEADENDPENALTY;
+         if(maze[_loc1_.x][_loc1_.y][2] == 0 && _loc1_.x > 0 && !_loc2_[_loc1_.x - 1][_loc1_.y])
+         {
+            _loc7_ = {x:_loc1_.x - 1,y:_loc1_.y};
+            _loc5_ = _loc5_ + 1;
+         }
+         else if(maze[_loc1_.x][_loc1_.y][2] == 0 && _loc1_.x > 0)
+         {
+            _loc4_ = Math.max(1,Math.min(_loc2_[_loc1_.x - 1][_loc1_.y] - 1,_loc4_));
+         }
+         if(maze[_loc1_.x + 1][_loc1_.y][2] == 0 && _loc1_.x < maze.length - 1 && !_loc2_[_loc1_.x + 1][_loc1_.y])
+         {
+            _loc7_ = {x:_loc1_.x + 1,y:_loc1_.y};
+            _loc5_ = _loc5_ + 1;
+         }
+         else if(maze[_loc1_.x + 1][_loc1_.y][2] == 0 && _loc1_.x < maze.length - 1)
+         {
+            _loc4_ = Math.max(1,Math.min(_loc2_[_loc1_.x + 1][_loc1_.y] - 1,_loc4_));
+         }
+         if(maze[_loc1_.x][_loc1_.y - 1][1] == 0 && _loc1_.y > 0 && !_loc2_[_loc1_.x][_loc1_.y - 1])
+         {
+            _loc7_ = {x:_loc1_.x,y:_loc1_.y - 1};
+            _loc5_ = _loc5_ + 1;
+         }
+         else if(maze[_loc1_.x][_loc1_.y - 1][1] == 0 && _loc1_.y > 0)
+         {
+            _loc4_ = Math.max(1,Math.min(_loc2_[_loc1_.x][_loc1_.y - 1] - 1,_loc4_));
+         }
+         if(maze[_loc1_.x][_loc1_.y][1] == 0 && _loc1_.y < maze[_loc1_.x].length - 1 && !_loc2_[_loc1_.x][_loc1_.y + 1])
+         {
+            _loc7_ = {x:_loc1_.x,y:_loc1_.y + 1};
+            _loc5_ = _loc5_ + 1;
+         }
+         else if(maze[_loc1_.x][_loc1_.y][1] == 0 && _loc1_.y < maze[_loc1_.x].length - 1)
+         {
+            _loc4_ = Math.max(1,Math.min(_loc2_[_loc1_.x][_loc1_.y + 1] - 1,_loc4_));
+         }
+         if(_loc5_ == 1)
+         {
+            _loc2_[_loc1_.x][_loc1_.y] = _loc4_;
+            _loc8_.push(_loc7_);
+         }
+         if(_loc5_ == 0)
+         {
+            _loc2_[_loc1_.x][_loc1_.y] = _loc4_;
+         }
+      }
+   }
+   return _loc2_;
+}
+function calcDistances(maze, startx, starty)
+{
+   var _loc3_ = new Array(maze.length);
+   var _loc6_ = 0;
+   while(_loc6_ < _loc3_.length)
+   {
+      _loc3_[_loc6_] = new Array(maze[_loc6_].length);
+      _loc6_ = _loc6_ + 1;
+   }
+   var _loc4_ = new Array();
+   var _loc5_ = new Array();
+   _loc5_.push({x:startx,y:starty});
+   var _loc7_ = 0;
+   _loc3_[startx][starty] = 0;
+   var _loc1_;
+   while(_loc7_ < _loc5_.length)
+   {
+      _loc1_ = _loc5_[_loc7_];
+      _loc7_ = _loc7_ + 1;
+      _loc4_[_loc1_.x + _loc1_.y * maze.length] = true;
+      if(maze[_loc1_.x][_loc1_.y][2] == 0 && _loc1_.x > 0)
+      {
+         if(_loc4_[_loc1_.x - 1 + _loc1_.y * maze.length] == undefined)
+         {
+            _loc4_[_loc1_.x - 1 + _loc1_.y * maze.length] = true;
+            _loc3_[_loc1_.x - 1][_loc1_.y] = _loc3_[_loc1_.x][_loc1_.y] + 1;
+            _loc5_.push({x:_loc1_.x - 1,y:_loc1_.y});
+         }
+      }
+      if(maze[_loc1_.x + 1][_loc1_.y][2] == 0 && _loc1_.x < maze.length - 1)
+      {
+         if(_loc4_[_loc1_.x + 1 + _loc1_.y * maze.length] == undefined)
+         {
+            _loc4_[_loc1_.x + 1 + _loc1_.y * maze.length] = true;
+            _loc3_[_loc1_.x + 1][_loc1_.y] = _loc3_[_loc1_.x][_loc1_.y] + 1;
+            _loc5_.push({x:_loc1_.x + 1,y:_loc1_.y});
+         }
+      }
+      if(maze[_loc1_.x][_loc1_.y - 1][1] == 0 && _loc1_.y > 0)
+      {
+         if(_loc4_[_loc1_.x + (_loc1_.y - 1) * maze.length] == undefined)
+         {
+            _loc4_[_loc1_.x + (_loc1_.y - 1) * maze.length] = true;
+            _loc3_[_loc1_.x][_loc1_.y - 1] = _loc3_[_loc1_.x][_loc1_.y] + 1;
+            _loc5_.push({x:_loc1_.x,y:_loc1_.y - 1});
+         }
+      }
+      if(maze[_loc1_.x][_loc1_.y][1] == 0 && _loc1_.y < maze[_loc1_.x].length - 1)
+      {
+         if(_loc4_[_loc1_.x + (_loc1_.y + 1) * maze.length] == undefined)
+         {
+            _loc4_[_loc1_.x + (_loc1_.y + 1) * maze.length] = true;
+            _loc3_[_loc1_.x][_loc1_.y + 1] = _loc3_[_loc1_.x][_loc1_.y] + 1;
+            _loc5_.push({x:_loc1_.x,y:_loc1_.y + 1});
+         }
+      }
+      if(maze[_loc1_.x][_loc1_.y][1] == 0 && maze[_loc1_.x][_loc1_.y][2] == 0 && maze[_loc1_.x - 1][_loc1_.y][1] == 0 && maze[_loc1_.x][_loc1_.y + 1][2] == 0 && _loc1_.x > 0 && _loc1_.y < maze[_loc1_.x].length - 1)
+      {
+         if(_loc4_[_loc1_.x - 1 + (_loc1_.y + 1) * maze.length] == undefined)
+         {
+            _loc4_[_loc1_.x - 1 + (_loc1_.y + 1) * maze.length] = true;
+            _loc3_[_loc1_.x - 1][_loc1_.y + 1] = _loc3_[_loc1_.x][_loc1_.y] + 1.414214;
+            _loc5_.push({x:_loc1_.x - 1,y:_loc1_.y + 1});
+         }
+      }
+      if(maze[_loc1_.x][_loc1_.y][1] == 0 && maze[_loc1_.x + 1][_loc1_.y][2] == 0 && maze[_loc1_.x + 1][_loc1_.y][1] == 0 && maze[_loc1_.x + 1][_loc1_.y + 1][2] == 0 && _loc1_.x < maze.length - 1 && _loc1_.y < maze[_loc1_.x].length - 1)
+      {
+         if(_loc4_[_loc1_.x + 1 + (_loc1_.y + 1) * maze.length] == undefined)
+         {
+            _loc4_[_loc1_.x + 1 + (_loc1_.y + 1) * maze.length] = true;
+            _loc3_[_loc1_.x + 1][_loc1_.y + 1] = _loc3_[_loc1_.x][_loc1_.y] + 1.414214;
+            _loc5_.push({x:_loc1_.x + 1,y:_loc1_.y + 1});
+         }
+      }
+      if(maze[_loc1_.x][_loc1_.y][2] == 0 && maze[_loc1_.x][_loc1_.y - 1][1] == 0 && maze[_loc1_.x][_loc1_.y - 1][2] == 0 && maze[_loc1_.x - 1][_loc1_.y - 1][1] == 0 && _loc1_.x > 0 && _loc1_.y > 0)
+      {
+         if(_loc4_[_loc1_.x - 1 + (_loc1_.y - 1) * maze.length] == undefined)
+         {
+            _loc4_[_loc1_.x - 1 + (_loc1_.y - 1) * maze.length] = true;
+            _loc3_[_loc1_.x - 1][_loc1_.y - 1] = _loc3_[_loc1_.x][_loc1_.y] + 1.414214;
+            _loc5_.push({x:_loc1_.x - 1,y:_loc1_.y - 1});
+         }
+      }
+      if(maze[_loc1_.x + 1][_loc1_.y][2] == 0 && maze[_loc1_.x][_loc1_.y - 1][1] == 0 && maze[_loc1_.x + 1][_loc1_.y - 1][1] == 0 && maze[_loc1_.x + 1][_loc1_.y - 1][2] == 0 && _loc1_.x < maze.length - 1 && _loc1_.y > 0)
+      {
+         if(_loc4_[_loc1_.x + 1 + (_loc1_.y - 1) * maze.length] == undefined)
+         {
+            _loc4_[_loc1_.x + 1 + (_loc1_.y - 1) * maze.length] = true;
+            _loc3_[_loc1_.x + 1][_loc1_.y - 1] = _loc3_[_loc1_.x][_loc1_.y] + 1.414214;
+            _loc5_.push({x:_loc1_.x + 1,y:_loc1_.y - 1});
+         }
+      }
+   }
+   return _loc3_;
+}
+function getShortestPathWithDistances(maze, distances, startx, starty, endx, endy)
+{
+   var _loc10_ = new Array();
+   var _loc1_ = endx;
+   var _loc2_ = endy;
+   var _loc11_ = distances[_loc1_][_loc2_];
+   var _loc4_ = _loc11_;
+   var _loc6_ = endx;
+   var _loc7_ = endy;
+   do
+   {
+      _loc10_.push({x:_loc1_,y:_loc2_});
+      if(maze[_loc1_][_loc2_][1] == 0 && maze[_loc1_][_loc2_][2] == 0 && maze[_loc1_ - 1][_loc2_][1] == 0 && maze[_loc1_][_loc2_ + 1][2] == 0 && _loc1_ > 0 && _loc2_ < maze[_loc1_].length - 1 && distances[_loc1_ - 1][_loc2_ + 1] < _loc4_)
+      {
+         _loc4_ = distances[_loc1_ - 1][_loc2_ + 1];
+         _loc6_ = _loc1_ - 1;
+         _loc7_ = _loc2_ + 1;
+      }
+      if(maze[_loc1_][_loc2_][1] == 0 && maze[_loc1_ + 1][_loc2_][2] == 0 && maze[_loc1_ + 1][_loc2_][1] == 0 && maze[_loc1_ + 1][_loc2_ + 1][2] == 0 && _loc1_ < maze.length - 1 && _loc2_ < maze[_loc1_].length - 1 && distances[_loc1_ + 1][_loc2_ + 1] < _loc4_)
+      {
+         _loc4_ = distances[_loc1_ + 1][_loc2_ + 1];
+         _loc6_ = _loc1_ + 1;
+         _loc7_ = _loc2_ + 1;
+      }
+      if(maze[_loc1_][_loc2_][2] == 0 && maze[_loc1_][_loc2_ - 1][1] == 0 && maze[_loc1_][_loc2_ - 1][2] == 0 && maze[_loc1_ - 1][_loc2_ - 1][1] == 0 && _loc1_ > 0 && _loc2_ > 0 && distances[_loc1_ - 1][_loc2_ - 1] < _loc4_)
+      {
+         _loc4_ = distances[_loc1_ - 1][_loc2_ - 1];
+         _loc6_ = _loc1_ - 1;
+         _loc7_ = _loc2_ - 1;
+      }
+      if(maze[_loc1_ + 1][_loc2_][2] == 0 && maze[_loc1_][_loc2_ - 1][1] == 0 && maze[_loc1_ + 1][_loc2_ - 1][1] == 0 && maze[_loc1_ + 1][_loc2_ - 1][2] == 0 && _loc1_ < maze.length - 1 && _loc2_ > 0 && distances[_loc1_ + 1][_loc2_ - 1] < _loc4_)
+      {
+         _loc4_ = distances[_loc1_ + 1][_loc2_ - 1];
+         _loc6_ = _loc1_ + 1;
+         _loc7_ = _loc2_ - 1;
+      }
+      if(maze[_loc1_][_loc2_][2] == 0 && _loc1_ > 0 && distances[_loc1_ - 1][_loc2_] < _loc4_)
+      {
+         _loc4_ = distances[_loc1_ - 1][_loc2_];
+         _loc6_ = _loc1_ - 1;
+         _loc7_ = _loc2_;
+      }
+      if(maze[_loc1_ + 1][_loc2_][2] == 0 && _loc1_ < maze.length - 1 && distances[_loc1_ + 1][_loc2_] < _loc4_)
+      {
+         _loc4_ = distances[_loc1_ + 1][_loc2_];
+         _loc6_ = _loc1_ + 1;
+         _loc7_ = _loc2_;
+      }
+      if(maze[_loc1_][_loc2_ - 1][1] == 0 && _loc2_ > 0 && distances[_loc1_][_loc2_ - 1] < _loc4_)
+      {
+         _loc4_ = distances[_loc1_][_loc2_ - 1];
+         _loc6_ = _loc1_;
+         _loc7_ = _loc2_ - 1;
+      }
+      if(maze[_loc1_][_loc2_][1] == 0 && _loc2_ < maze[_loc1_].length - 1 && distances[_loc1_][_loc2_ + 1] < _loc4_)
+      {
+         _loc4_ = distances[_loc1_][_loc2_ + 1];
+         _loc6_ = _loc1_;
+         _loc7_ = _loc2_ + 1;
+      }
+      _loc11_ = _loc4_;
+      _loc1_ = _loc6_;
+      _loc2_ = _loc7_;
+   }
+   while(_loc1_ != startx || _loc2_ != starty);
+   _loc10_.reverse();
+   return _loc10_;
+}
+function followGradientPathWithDistances(maze, distances, startx, starty, maxLength)
+{
+   var _loc12_ = new Array();
+   var _loc1_ = startx;
+   var _loc2_ = starty;
+   var _loc6_ = startx;
+   var _loc7_ = starty;
+   var _loc11_ = distances[_loc1_][_loc2_];
+   var _loc4_ = _loc11_;
+   do
+   {
+      var foundPlace = false;
+      if(maze[_loc1_][_loc2_][1] == 0 && maze[_loc1_][_loc2_][2] == 0 && maze[_loc1_ - 1][_loc2_][1] == 0 && maze[_loc1_][_loc2_ + 1][2] == 0 && _loc1_ > 0 && _loc2_ < maze[_loc1_].length - 1 && distances[_loc1_ - 1][_loc2_ + 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ - 1][_loc2_ + 1];
+         _loc6_ = _loc1_ - 1;
+         _loc7_ = _loc2_ + 1;
+         foundPlace = true;
+      }
+      if(maze[_loc1_][_loc2_][1] == 0 && maze[_loc1_ + 1][_loc2_][2] == 0 && maze[_loc1_ + 1][_loc2_][1] == 0 && maze[_loc1_ + 1][_loc2_ + 1][2] == 0 && _loc1_ < maze.length - 1 && _loc2_ < maze[_loc1_].length - 1 && distances[_loc1_ + 1][_loc2_ + 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ + 1][_loc2_ + 1];
+         _loc6_ = _loc1_ + 1;
+         _loc7_ = _loc2_ + 1;
+         foundPlace = true;
+      }
+      if(maze[_loc1_][_loc2_][2] == 0 && maze[_loc1_][_loc2_ - 1][1] == 0 && maze[_loc1_][_loc2_ - 1][2] == 0 && maze[_loc1_ - 1][_loc2_ - 1][1] == 0 && _loc1_ > 0 && _loc2_ > 0 && distances[_loc1_ - 1][_loc2_ - 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ - 1][_loc2_ - 1];
+         _loc6_ = _loc1_ - 1;
+         _loc7_ = _loc2_ - 1;
+         foundPlace = true;
+      }
+      if(maze[_loc1_ + 1][_loc2_][2] == 0 && maze[_loc1_][_loc2_ - 1][1] == 0 && maze[_loc1_ + 1][_loc2_ - 1][1] == 0 && maze[_loc1_ + 1][_loc2_ - 1][2] == 0 && _loc1_ < maze.length - 1 && _loc2_ > 0 && distances[_loc1_ + 1][_loc2_ - 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ + 1][_loc2_ - 1];
+         _loc6_ = _loc1_ + 1;
+         _loc7_ = _loc2_ - 1;
+         foundPlace = true;
+      }
+      if(maze[_loc1_][_loc2_][2] == 0 && _loc1_ > 0 && distances[_loc1_ - 1][_loc2_] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ - 1][_loc2_];
+         _loc6_ = _loc1_ - 1;
+         _loc7_ = _loc2_;
+         foundPlace = true;
+      }
+      if(maze[_loc1_ + 1][_loc2_][2] == 0 && _loc1_ < maze.length - 1 && distances[_loc1_ + 1][_loc2_] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ + 1][_loc2_];
+         _loc6_ = _loc1_ + 1;
+         _loc7_ = _loc2_;
+         foundPlace = true;
+      }
+      if(maze[_loc1_][_loc2_ - 1][1] == 0 && _loc2_ > 0 && distances[_loc1_][_loc2_ - 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_][_loc2_ - 1];
+         _loc6_ = _loc1_;
+         _loc7_ = _loc2_ - 1;
+         foundPlace = true;
+      }
+      if(maze[_loc1_][_loc2_][1] == 0 && _loc2_ < maze[_loc1_].length - 1 && distances[_loc1_][_loc2_ + 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_][_loc2_ + 1];
+         _loc6_ = _loc1_;
+         _loc7_ = _loc2_ + 1;
+         foundPlace = true;
+      }
+      _loc11_ = _loc4_;
+      _loc1_ = _loc6_;
+      _loc2_ = _loc7_;
+      _loc12_.push({x:_loc1_,y:_loc2_});
+      maxLength = maxLength - 1;
+   }
+   while(foundPlace && maxLength > 0);
+   return _loc12_;
+}
+function followGradientPathWithDistancesAndDeadEnds(maze, distances, deadEnds, startx, starty, maxLength)
+{
+   var _loc16_ = new Array();
+   var _loc1_ = startx;
+   var _loc2_ = starty;
+   var _loc7_ = startx;
+   var _loc8_ = starty;
+   var _loc9_ = distances[_loc1_][_loc2_] - deadEnds[_loc1_][_loc2_];
+   var _loc4_ = _loc9_;
+   var _loc12_;
+   var _loc10_;
+   var _loc11_;
+   do
+   {
+      var foundPlace = false;
+      _loc12_ = _loc9_;
+      _loc10_ = 0;
+      _loc11_ = 0;
+      if(maze[_loc1_][_loc2_][1] == 0 && maze[_loc1_][_loc2_][2] == 0 && maze[_loc1_ - 1][_loc2_][1] == 0 && maze[_loc1_][_loc2_ + 1][2] == 0 && _loc1_ > 0 && _loc2_ < maze[_loc1_].length - 1 && distances[_loc1_ - 1][_loc2_ + 1] - deadEnds[_loc1_ - 1][_loc2_ + 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ - 1][_loc2_ + 1] - deadEnds[_loc1_ - 1][_loc2_ + 1];
+         _loc7_ = _loc1_ - 1;
+         _loc8_ = _loc2_ + 1;
+         foundPlace = true;
+      }
+      if(maze[_loc1_][_loc2_][1] == 0 && maze[_loc1_ + 1][_loc2_][2] == 0 && maze[_loc1_ + 1][_loc2_][1] == 0 && maze[_loc1_ + 1][_loc2_ + 1][2] == 0 && _loc1_ < maze.length - 1 && _loc2_ < maze[_loc1_].length - 1 && distances[_loc1_ + 1][_loc2_ + 1] - deadEnds[_loc1_ + 1][_loc2_ + 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ + 1][_loc2_ + 1] - deadEnds[_loc1_ + 1][_loc2_ + 1];
+         _loc7_ = _loc1_ + 1;
+         _loc8_ = _loc2_ + 1;
+         foundPlace = true;
+      }
+      if(maze[_loc1_][_loc2_][2] == 0 && maze[_loc1_][_loc2_ - 1][1] == 0 && maze[_loc1_][_loc2_ - 1][2] == 0 && maze[_loc1_ - 1][_loc2_ - 1][1] == 0 && _loc1_ > 0 && _loc2_ > 0 && distances[_loc1_ - 1][_loc2_ - 1] - deadEnds[_loc1_ - 1][_loc2_ - 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ - 1][_loc2_ - 1] - deadEnds[_loc1_ - 1][_loc2_ - 1];
+         _loc7_ = _loc1_ - 1;
+         _loc8_ = _loc2_ - 1;
+         foundPlace = true;
+      }
+      if(maze[_loc1_ + 1][_loc2_][2] == 0 && maze[_loc1_][_loc2_ - 1][1] == 0 && maze[_loc1_ + 1][_loc2_ - 1][1] == 0 && maze[_loc1_ + 1][_loc2_ - 1][2] == 0 && _loc1_ < maze.length - 1 && _loc2_ > 0 && distances[_loc1_ + 1][_loc2_ - 1] - deadEnds[_loc1_ + 1][_loc2_ - 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ + 1][_loc2_ - 1] - deadEnds[_loc1_ + 1][_loc2_ - 1];
+         _loc7_ = _loc1_ + 1;
+         _loc8_ = _loc2_ - 1;
+         foundPlace = true;
+      }
+      if(maze[_loc1_][_loc2_][2] == 0 && _loc1_ > 0 && distances[_loc1_ - 1][_loc2_] - deadEnds[_loc1_ - 1][_loc2_] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ - 1][_loc2_] - deadEnds[_loc1_ - 1][_loc2_];
+         _loc7_ = _loc1_ - 1;
+         _loc8_ = _loc2_;
+         foundPlace = true;
+      }
+      if(maze[_loc1_ + 1][_loc2_][2] == 0 && _loc1_ < maze.length - 1 && distances[_loc1_ + 1][_loc2_] - deadEnds[_loc1_ + 1][_loc2_] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_ + 1][_loc2_] - deadEnds[_loc1_ + 1][_loc2_];
+         _loc7_ = _loc1_ + 1;
+         _loc8_ = _loc2_;
+         foundPlace = true;
+      }
+      if(maze[_loc1_][_loc2_ - 1][1] == 0 && _loc2_ > 0 && distances[_loc1_][_loc2_ - 1] - deadEnds[_loc1_][_loc2_ - 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_][_loc2_ - 1] - deadEnds[_loc1_][_loc2_ - 1];
+         _loc7_ = _loc1_;
+         _loc8_ = _loc2_ - 1;
+         foundPlace = true;
+      }
+      if(maze[_loc1_][_loc2_][1] == 0 && _loc2_ < maze[_loc1_].length - 1 && distances[_loc1_][_loc2_ + 1] - deadEnds[_loc1_][_loc2_ + 1] > _loc4_)
+      {
+         _loc4_ = distances[_loc1_][_loc2_ + 1] - deadEnds[_loc1_][_loc2_ + 1];
+         _loc7_ = _loc1_;
+         _loc8_ = _loc2_ + 1;
+         foundPlace = true;
+      }
+      _loc9_ = _loc4_;
+      _loc1_ = _loc7_;
+      _loc2_ = _loc8_;
+      _loc16_.push({x:_loc1_,y:_loc2_});
+      maxLength = maxLength - 1;
+   }
+   while(foundPlace && maxLength > 0);
+   return _loc16_;
+}
+
+function createBrain(_root,tank,Array){
+  const trace=()=>{}, random=n=>Math.floor(Math.random()*n);
+  const substring=(s,start,count)=>s.slice(start,start+count);
+  // AS2 movie-clip variables, isolated per seat. Missing fields start undefined.
+  let t,i,previousX,previousY,hitOnXInvert,hitOnYInvert,oldGoal,action,foundGoodShot;
+  let AGGRESIVENESS,
+      COWARDNESS,
+      GREEDY,
+      LONGESTPATHTOSHOOT,
+      LONGESTPATHTONOTHESITATETOSHOOT,
+      FRAGBOMBSAFETYDIST,
+      FRAGBOMBDETONATEDIST,
+      LONGESTPATHTORUN,
+      MAXSTUCKTIME,
+      stuckTime,
+      currentAggresiveness,
+      IDLEDRIVETOWARDENEMYPRIORITY,
+      IDLEDRIVEPRIORITY,
+      MAXCLOSESTCELLDISTANCE,
+      MAXCLOSESTDISTANCE,
+      MAXTIMETODODGEBULLET,
+      MAXDISTTODODGEBULLET,
+      MAXCELLDISTTODODGEBULLET,
+      MAXCELLDISTTODODGEFRAGBOMB,
+      MAXTIMETODODGEFRAGBOMBFRAGMENT,
+      MAXDISTTODODGEFRAGBOMBFRAGMENT,
+      MAXCELLDISTTODODGEFRAGBOMBFRAGMENT,
+      MAXTIMETODODGEGATLINGBULLET,
+      MAXDISTTODODGEGATLINGBULLET,
+      MAXCELLDISTTODODGEGATLINGBULLET,
+      MAXCELLDISTTODODGELASER,
+      MAXCELLDISTTOGOFORCRATE;
+// BEGIN DefineSprite_272_tankTroubleAI
+function updateGoal(temp)
+{
+   if(myGoal.priority < temp.priority)
+   {
+      myGoal = temp;
+   }
+}
+function dodgeTrajectories(fieldx, fieldy, bullets, maxTimeToDodge, maxDistToDodge, maxCellDistToDodge, hitCheckInterval, checkBounce)
+{
+   var _loc41_ = maxTimeToDodge;
+   var _loc16_ = maxDistToDodge;
+   var _loc25_ = {priority:0};
+   var _loc21_ = 0;
+   var _loc7_;
+   var _loc2_;
+   var _loc3_;
+   var _loc24_;
+   var _loc23_;
+   var _loc8_;
+   var _loc9_;
+   var _loc17_;
+   var _loc18_;
+   var _loc19_;
+   var _loc10_;
+   var _loc11_;
+   var _loc12_;
+   var _loc4_;
+   var _loc5_;
+   var _loc6_;
+   var _loc15_;
+   var _loc13_;
+   var _loc14_;
+   while(_loc21_ < bullets.length)
+   {
+      _loc7_ = bullets[_loc21_];
+      _loc2_ = _loc7_.x;
+      _loc3_ = _loc7_.y;
+      _loc24_ = Math.floor(_loc2_ / _root.SCALE);
+      _loc23_ = Math.floor(_loc3_ / _root.SCALE);
+      if(_root.distancesForMaze[fieldx][fieldy][_loc24_][_loc23_] <= maxCellDistToDodge)
+      {
+         _loc8_ = _loc7_.x + _loc7_.xSpeed * hitCheckInterval;
+         _loc9_ = _loc7_.y + _loc7_.ySpeed * hitCheckInterval;
+         _loc17_ = myTank.x;
+         _loc18_ = myTank.y;
+         _loc19_ = (_loc8_ - _loc2_) * (_loc8_ - _loc2_) + (_loc9_ - _loc3_) * (_loc9_ - _loc3_);
+         _loc10_ = ((_loc17_ - _loc2_) * (_loc8_ - _loc2_) + (_loc18_ - _loc3_) * (_loc9_ - _loc3_)) / _loc19_;
+         if(_loc10_ > -1 && _loc10_ < _loc41_)
+         {
+            _loc11_ = _loc2_ + _loc10_ * (_loc8_ - _loc2_);
+            _loc12_ = _loc3_ + _loc10_ * (_loc9_ - _loc3_);
+            _loc4_ = _loc17_ - _loc11_;
+            _loc5_ = _loc18_ - _loc12_;
+            _loc6_ = Math.sqrt(_loc4_ * _loc4_ + _loc5_ * _loc5_);
+            _loc15_ = checkPathForCollision(_loc11_,_loc12_,_loc4_ / _loc6_,_loc5_ / _loc6_,1,Math.ceil(_loc6_),Math.ceil(_loc6_));
+            if(_loc15_ == undefined && _loc6_ < _loc16_)
+            {
+               _loc4_ = _loc8_ - _loc11_;
+               _loc5_ = _loc9_ - _loc12_;
+               _loc13_ = Math.sqrt(_loc4_ * _loc4_ + _loc5_ * _loc5_);
+               _loc15_ = checkPathForCollision(_loc11_,_loc12_,_loc4_ / _loc13_,_loc5_ / _loc13_,1,Math.ceil(_loc13_),Math.ceil(_loc13_));
+               if(_loc15_ == undefined)
+               {
+                  _loc16_ = Math.min(_loc16_,_loc6_);
+                  _loc25_ = {goal:"dodgeBullet",x:_loc7_.x,y:_loc7_.y,closest:{x:_loc11_,y:_loc12_},dist:_loc6_,t:_loc10_,dir:{x:_loc8_ - _loc2_,y:_loc9_ - _loc3_},maxTime:maxTimeToDodge,maxDist:maxDistToDodge,period:10,priority:1,updateContinuously:false,id:goalId++};
+               }
+            }
+         }
+         if(_loc16_ > _root.SCALE / 4 && checkBounce)
+         {
+            _loc14_ = checkPathForCollision(_loc2_,_loc3_,_loc7_.xSpeed,_loc7_.ySpeed,hitCheckInterval,12,_loc7_.lifetime);
+            if(_loc14_ != undefined)
+            {
+               _loc2_ = _loc14_.x;
+               _loc3_ = _loc14_.y;
+               _loc8_ = _loc14_.x + _loc14_.xSpeed * hitCheckInterval;
+               _loc9_ = _loc14_.y + _loc14_.ySpeed * hitCheckInterval;
+               _loc19_ = (_loc8_ - _loc2_) * (_loc8_ - _loc2_) + (_loc9_ - _loc3_) * (_loc9_ - _loc3_);
+               _loc10_ = ((_loc17_ - _loc2_) * (_loc8_ - _loc2_) + (_loc18_ - _loc3_) * (_loc9_ - _loc3_)) / _loc19_;
+               if(_loc10_ > 0 && _loc10_ < maxTimeToDodge - _loc14_.t)
+               {
+                  _loc11_ = _loc2_ + _loc10_ * (_loc8_ - _loc2_);
+                  _loc12_ = _loc3_ + _loc10_ * (_loc9_ - _loc3_);
+                  _loc4_ = _loc17_ - _loc11_;
+                  _loc5_ = _loc18_ - _loc12_;
+                  _loc6_ = Math.sqrt(_loc4_ * _loc4_ + _loc5_ * _loc5_);
+                  _loc15_ = checkPathForCollision(_loc11_,_loc12_,_loc4_ / _loc6_,_loc5_ / _loc6_,1,Math.ceil(_loc6_),Math.ceil(_loc6_));
+                  if(_loc15_ == undefined && _loc6_ < _loc16_)
+                  {
+                     _loc4_ = _loc11_ - _loc2_;
+                     _loc5_ = _loc12_ - _loc3_;
+                     _loc13_ = Math.sqrt(_loc4_ * _loc4_ + _loc5_ * _loc5_);
+                     _loc15_ = checkPathForCollision(_loc2_,_loc3_,_loc4_ / _loc13_,_loc5_ / _loc13_,1,Math.ceil(_loc13_),Math.ceil(_loc13_));
+                     if(_loc15_ == undefined)
+                     {
+                        _loc16_ = Math.min(_loc16_,_loc6_);
+                        _loc25_ = {goal:"dodgeBullet",x:_loc7_.x,y:_loc7_.y,closest:{x:_loc11_,y:_loc12_},dist:_loc6_,t:_loc10_ + _loc14_.t,dir:{x:_loc8_ - _loc2_,y:_loc9_ - _loc3_},maxTime:maxTimeToDodge,maxDist:maxDistToDodge,period:10,priority:1,updateContinuously:false,id:goalId++};
+                     }
+                  }
+               }
+            }
+         }
+      }
+      _loc21_ = _loc21_ + 1;
+   }
+   return _loc25_;
+}
+function tryToRetaliate()
+{
+   if(currentAggresiveness < AGGRESIVENESS / 2)
+   {
+      return undefined;
+   }
+   var _loc14_;
+   var _loc12_;
+   var _loc13_;
+   var _loc11_;
+   var _loc10_;
+   var _loc4_;
+   var _loc5_;
+   var _loc6_;
+   var _loc3_;
+   var _loc7_;
+   var _loc2_;
+   switch(myTank.currentWeapon)
+   {
+      case "bullet":
+      case "laser":
+         if(myTank.bulletsFired < _root.settingsMaxBullets)
+         {
+            _loc14_ = myTank._rotation;
+            _loc12_ = false;
+            _loc13_ = _root.BULLETLIFETIME;
+            _loc11_ = _root.MOVIEWIDTH + _root.MOVIEHEIGHT;
+            _loc10_ = checkBulletPath(_loc14_);
+            if(_loc10_.result == "HIT")
+            {
+               _loc12_ = true;
+               if(_loc10_.time < _loc13_)
+               {
+                  _loc13_ = _loc10_.time;
+                  _loc11_ = 0;
+               }
+            }
+            else if(_loc10_.result == "NOTHING" && !_loc12_)
+            {
+               if(_loc10_.closest < _loc11_)
+               {
+                  _loc11_ = _loc10_.closest;
+               }
+            }
+            if(_loc12_ || _loc11_ < MAXCLOSESTDISTANCE / 2)
+            {
+               trace("Retaliate!");
+               myActionsForGoal.push({action:"fireWeapon",delay:1});
+               currentAggresiveness = Math.max(0,currentAggresiveness - 0.2);
+            }
+         }
+         break;
+      case "frag":
+         if(myTank.fragFired)
+         {
+            _loc4_ = myTank.lastFrag;
+            _loc5_ = myTank.x - _loc4_.x;
+            _loc6_ = myTank.y - _loc4_.y;
+            _loc3_ = Math.sqrt(_loc5_ * _loc5_ + _loc6_ * _loc6_);
+            _loc7_ = checkPathForCollision(_loc4_.x,_loc4_.y,_loc5_ / _loc3_,_loc6_ / _loc3_,1,Math.ceil(_loc3_),Math.ceil(_loc3_));
+            if(_loc7_ != undefined || _loc3_ >= FRAGBOMBSAFETYDIST)
+            {
+               _loc2_ = 0;
+               while(_loc2_ < _root.TANKS)
+               {
+                  if(_root.game["tank" + _loc2_].alive && _root.game["tank" + _loc2_] != myTank)
+                  {
+                     _loc5_ = _root.game["tank" + _loc2_].x - _loc4_.x;
+                     _loc6_ = _root.game["tank" + _loc2_].y - _loc4_.y;
+                     _loc3_ = Math.sqrt(_loc5_ * _loc5_ + _loc6_ * _loc6_);
+                     if(_loc3_ <= FRAGBOMBDETONATEDIST)
+                     {
+                        _loc7_ = checkPathForCollision(_loc4_.x,_loc4_.y,_loc5_ / _loc3_,_loc6_ / _loc3_,1,Math.ceil(_loc3_),Math.ceil(_loc3_));
+                        if(_loc7_ == undefined)
+                        {
+                           myActionsForGoal.push({action:"fireWeapon",delay:1});
+                        }
+                     }
+                  }
+                  _loc2_ = _loc2_ + 1;
+               }
+            }
+         }
+         break;
+      case "gatling":
+      default:
+         return;
+   }
+}
+function checkPathForCollision(x, y, xSpeed, ySpeed, hitCheckInterval, maxtime, lifetime)
+{
+   lifetime = Math.min(maxtime,lifetime);
+   t = 0;
+   while(lifetime > 0)
+   {
+      i = 0;
+      while(i < hitCheckInterval)
+      {
+         previousX = x;
+         previousY = y;
+         x += xSpeed;
+         y += ySpeed;
+         if(_root.game.mazemc.hitTest(_root.game._x + x,_root.game._y + y,true))
+         {
+            x = previousX;
+            y = previousY;
+            x -= xSpeed;
+            y += ySpeed;
+            if(_root.game.mazemc.hitTest(_root.game._x + x,_root.game._y + y,true))
+            {
+               hitOnXInvert = true;
+            }
+            else
+            {
+               hitOnXInvert = false;
+            }
+            x = previousX;
+            y = previousY;
+            x += xSpeed;
+            y -= ySpeed;
+            if(_root.game.mazemc.hitTest(_root.game._x + x,_root.game._y + y,true))
+            {
+               hitOnYInvert = true;
+            }
+            else
+            {
+               hitOnYInvert = false;
+            }
+            if(hitOnXInvert && !hitOnYInvert)
+            {
+               ySpeed = - ySpeed;
+            }
+            else if(hitOnYInvert && !hitOnXInvert)
+            {
+               xSpeed = - xSpeed;
+            }
+            else
+            {
+               xSpeed = - xSpeed;
+               ySpeed = - ySpeed;
+            }
+            x = previousX;
+            y = previousY;
+            x += xSpeed;
+            y += ySpeed;
+            return {x:x,y:y,xSpeed:xSpeed,ySpeed:ySpeed,t:t};
+         }
+         i++;
+      }
+      lifetime = lifetime - 1;
+      t++;
+   }
+   return undefined;
+}
+function checkBulletPath(angle)
+{
+   var _loc2_ = myTank._x + Math.cos((angle - 90) * 3.141593 / 180) * _root.SCALE * 4.5 / 16;
+   var _loc3_ = myTank._y + Math.sin((angle - 90) * 3.141593 / 180) * _root.SCALE * 4.5 / 16;
+   var _loc4_ = Math.cos((angle - 90) * 3.141593 / 180) * _root.BULLETSPEED * (_root.SCALE / 50);
+   var _loc5_ = Math.sin((angle - 90) * 3.141593 / 180) * _root.BULLETSPEED * (_root.SCALE / 50);
+   var _loc7_ = _root.BULLETLIFETIME / 3;
+   var _loc11_ = _root.BULLETDEADLY;
+   var _loc10_ = _root.MOVIEWIDTH + _root.MOVIEHEIGHT;
+   var _loc6_;
+   var _loc9_;
+   var _loc8_;
+   while(_loc7_ > 0)
+   {
+      i = 0;
+      while(i < 1)
+      {
+         previousX = _loc2_;
+         previousY = _loc3_;
+         _loc2_ += _loc4_;
+         _loc3_ += _loc5_;
+         if(_root.game.mazemc.hitTest(_root.game._x + _loc2_,_root.game._y + _loc3_,true))
+         {
+            _loc2_ = previousX;
+            _loc3_ = previousY;
+            _loc2_ -= _loc4_;
+            _loc3_ += _loc5_;
+            if(_root.game.mazemc.hitTest(_root.game._x + _loc2_,_root.game._y + _loc3_,true))
+            {
+               hitOnXInvert = true;
+            }
+            else
+            {
+               hitOnXInvert = false;
+            }
+            _loc2_ = previousX;
+            _loc3_ = previousY;
+            _loc2_ += _loc4_;
+            _loc3_ -= _loc5_;
+            if(_root.game.mazemc.hitTest(_root.game._x + _loc2_,_root.game._y + _loc3_,true))
+            {
+               hitOnYInvert = true;
+            }
+            else
+            {
+               hitOnYInvert = false;
+            }
+            if(hitOnXInvert && !hitOnYInvert)
+            {
+               _loc5_ = - _loc5_;
+            }
+            else if(hitOnYInvert && !hitOnXInvert)
+            {
+               _loc4_ = - _loc4_;
+            }
+            else
+            {
+               _loc4_ = - _loc4_;
+               _loc5_ = - _loc5_;
+            }
+            _loc2_ = previousX;
+            _loc3_ = previousY;
+            _loc2_ += _loc4_;
+            _loc3_ += _loc5_;
+         }
+         i++;
+      }
+      if(_loc11_ == 0)
+      {
+         var i = 0;
+         while(i < _root.TANKS)
+         {
+            if(_root.game["tank" + i].alive && _root.game["tank" + i].hitTest(_root.game._x + _loc2_,_root.game._y + _loc3_,false))
+            {
+               if(_root.game["tank" + i].hitTest(_root.game._x + _loc2_,_root.game._y + _loc3_,true))
+               {
+                  if(_root.game["tank" + i] == myTank)
+                  {
+                     return {result:"SUICIDE",time:_root.BULLETLIFETIME / 3 - _loc7_};
+                  }
+                  return {result:"HIT",time:_root.BULLETLIFETIME / 3 - _loc7_};
+               }
+            }
+            else if(_root.game["tank" + i].alive && _root.game["tank" + i] != myTank)
+            {
+               _loc6_ = Math.abs(_root.game["tank" + i].x - _loc2_) + Math.abs(_root.game["tank" + i].y - _loc3_);
+               if(_loc6_ < MAXCLOSESTDISTANCE)
+               {
+                  _loc9_ = Math.floor(_loc2_ / _root.SCALE);
+                  _loc8_ = Math.floor(_loc3_ / _root.SCALE);
+                  if(_root.distancesForMaze[_root.tankFields[i].x][_root.tankFields[i].y][_loc9_][_loc8_] <= MAXCLOSESTCELLDISTANCE)
+                  {
+                     if(_loc6_ < _loc10_)
+                     {
+                        _loc10_ = _loc6_;
+                     }
+                  }
+               }
+            }
+            i++;
+         }
+      }
+      if(_loc11_ > 0)
+      {
+         _loc11_ = _loc11_ - 1;
+      }
+      _loc7_ = _loc7_ - 1;
+   }
+   return {result:"NOTHING",time:_root.BULLETLIFETIME / 3,closest:_loc10_};
+}
+function pushActionsToFollowPath(path)
+{
+   var _loc2_ = path.length - 1;
+   while(_loc2_ >= 1)
+   {
+      myActionsForGoal.push({action:"driveToField",x:path[_loc2_].x,y:path[_loc2_].y});
+      _loc2_ = _loc2_ - 1;
+   }
+   var _loc6_;
+   var _loc5_;
+   var _loc4_;
+   if(path.length > 1)
+   {
+      _loc6_ = myTank._rotation;
+      _loc4_ = {x:(path[1].x + 0.5) * _root.SCALE - myTank._x,y:(path[1].y + 0.5) * _root.SCALE - myTank._y};
+      if(_loc4_.x != 0)
+      {
+         if(_loc4_.x > 0)
+         {
+            _loc5_ = 90 + Math.atan(_loc4_.y / _loc4_.x) * 180 / 3.141593;
+         }
+         else
+         {
+            _loc5_ = -90 + Math.atan(_loc4_.y / _loc4_.x) * 180 / 3.141593;
+         }
+      }
+      else if(_loc4_.y > 0)
+      {
+         _loc5_ = 180;
+      }
+      else if(_loc4_.y < 0)
+      {
+         _loc5_ = 0;
+      }
+      else
+      {
+         _loc5_ = _loc6_;
+      }
+   }
+   myActionsForGoal.push({action:"driveToPos",x:(path[0].x + 0.5) * _root.SCALE,y:(path[0].y + 0.5) * _root.SCALE,canReverse:path.length <= 2});
+}
+function makeDecisionsAndUpdateGoal()
+{
+   if(myGoal.period > 0)
+   {
+      myGoal.period--;
+      return myGoal.updateContinuously;
+   }
+   myGoal.priority *= 0.9;
+   oldGoal = myGoal;
+   var _loc10_ = Math.floor(myTank._x / _root.SCALE);
+   var _loc9_ = Math.floor(myTank._y / _root.SCALE);
+   var _loc28_;
+   var _loc40_;
+   var _loc7_;
+   var _loc12_;
+   var _loc24_;
+   var _loc25_;
+   var _loc26_;
+   var _loc3_;
+   if(_root.aliveCount > 1 && myTank.currentWeapon == "bullet")
+   {
+      _loc28_ = new Array();
+      for(var _loc48_ in _root.game.mazebg)
+      {
+         if(substring(_loc48_,0,5) == "crate")
+         {
+            _loc28_.push(_root.game.mazebg[_loc48_]);
+         }
+      }
+      _loc40_ = MAXCELLDISTTOGOFORCRATE;
+      _loc7_ = {priority:0};
+      _loc12_ = 0;
+      while(_loc12_ < _loc28_.length)
+      {
+         _loc24_ = _loc28_[_loc12_];
+         _loc25_ = Math.floor(_loc24_._x / _root.SCALE);
+         _loc26_ = Math.floor(_loc24_._y / _root.SCALE);
+         _loc3_ = _root.distancesForMaze[_loc10_][_loc9_][_loc25_][_loc26_];
+         if(_loc3_ <= _loc40_)
+         {
+            _loc40_ = _loc3_;
+            _loc7_ = {goal:"goForCrate",x:_loc25_,y:_loc26_,period:10,priority:(MAXCELLDISTTOGOFORCRATE - _loc3_) / MAXCELLDISTTOGOFORCRATE * GREEDY * (_root.settingsMaxBullets - myTank.bulletsFired) / _root.settingsMaxBullets,updateContinuously:false,id:goalId++};
+         }
+         _loc12_ = _loc12_ + 1;
+      }
+      updateGoal(_loc7_);
+   }
+   var _loc38_ = new Array();
+   for(var _loc47_ in _root.game)
+   {
+      if(substring(_loc47_,0,6) == "bullet")
+      {
+         _loc38_.push(_root.game[_loc47_]);
+      }
+   }
+   _loc7_ = dodgeTrajectories(_loc10_,_loc9_,_loc38_,MAXTIMETODODGEBULLET,MAXDISTTODODGEBULLET,MAXCELLDISTTODODGEBULLET,_root.BULLETHITCHECKINTERVALS,true);
+   updateGoal(_loc7_);
+   var _loc27_ = new Array();
+   var _loc46_ = new Array();
+   for(var _loc49_ in _root.game)
+   {
+      if(substring(_loc49_,0,4) == "frag")
+      {
+         if(substring(_loc49_,0,12) == "fragfragment")
+         {
+            if(_root.game[_loc49_].active)
+            {
+               _loc46_.push(_root.game[_loc49_]);
+            }
+            continue;
+         }
+         _loc27_.push(_root.game[_loc49_]);
+      }
+   }
+   var _loc15_ = MAXCELLDISTTODODGEFRAGBOMB;
+   _loc12_ = 0;
+   var _loc11_;
+   var _loc29_;
+   var _loc31_;
+   while(_loc12_ < _loc27_.length)
+   {
+      _loc11_ = _loc27_[_loc12_];
+      _loc29_ = Math.floor(_loc11_.x / _root.SCALE);
+      _loc31_ = Math.floor(_loc11_.y / _root.SCALE);
+      _loc3_ = _root.distancesForMaze[_loc10_][_loc9_][_loc29_][_loc31_];
+      if(_loc3_ < _loc15_)
+      {
+         _loc15_ = _loc3_;
+         _loc7_ = {goal:"dodgeFragbomb",frag:_loc11_,period:10,priority:1,updateContinuously:false,id:goalId++};
+      }
+      _loc12_ = _loc12_ + 1;
+   }
+   updateGoal(_loc7_);
+   _loc7_ = dodgeTrajectories(_loc10_,_loc9_,_loc46_,MAXTIMETODODGEFRAGBOMBFRAGMENT,MAXDISTTODODGEFRAGBOMBFRAGMENT,MAXCELLDISTTODODGEFRAGBOMBFRAGMENT,_root.FRAGHITCHECKINTERVALS,false);
+   updateGoal(_loc7_);
+   _loc38_ = new Array();
+   for(_loc47_ in _root.game)
+   {
+      if(substring(_loc47_,0,13) == "gatlingBullet")
+      {
+         _loc38_.push(_root.game[_loc47_]);
+      }
+   }
+   _loc7_ = dodgeTrajectories(_loc10_,_loc9_,_loc38_,MAXTIMETODODGEGATLINGBULLET,MAXDISTTODODGEGATLINGBULLET,MAXCELLDISTTODODGEGATLINGBULLET,_root.GATLINGHITCHECKINTERVALS,true);
+   updateGoal(_loc7_);
+   _loc15_ = MAXCELLDISTTODODGELASER;
+   _loc7_ = {priority:0};
+   _loc12_ = 0;
+   var _loc2_;
+   var _loc32_;
+   var _loc30_;
+   var _loc16_;
+   var _loc13_;
+   var _loc14_;
+   var _loc18_;
+   var _loc19_;
+   var _loc34_;
+   var _loc36_;
+   var _loc37_;
+   var _loc17_;
+   var _loc33_;
+   var _loc35_;
+   while(_loc12_ < _root.TANKS)
+   {
+      if(_root.game["tank" + _loc12_].alive && _root.game["tank" + _loc12_].currentEquipment == "aimer" && _root.game["tank" + _loc12_] != myTank)
+      {
+         _loc2_ = _root.game["tank" + _loc12_].equipment;
+         if(_loc2_.hit == myTank)
+         {
+            _loc15_ = 0;
+            _loc7_ = {goal:"dodgeLaser",dir:{x:_loc2_.hitXSpeed,y:_loc2_.hitYSpeed},owner:_root.game["tank" + _loc12_],period:10,priority:1,updateContinuously:false,id:goalId++};
+         }
+         else if(_loc2_.hit == undefined)
+         {
+            _loc32_ = Math.floor((_loc2_._x + _loc2_.x) / _root.SCALE);
+            _loc30_ = Math.floor((_loc2_._y + _loc2_.y) / _root.SCALE);
+            _loc3_ = _root.distancesForMaze[_loc10_][_loc9_][_loc32_][_loc30_];
+            if(_loc3_ <= _loc15_)
+            {
+               _loc16_ = checkPathForCollision(_loc2_._x + _loc2_.x,_loc2_._y + _loc2_.y,_loc2_.xSpeed,_loc2_.ySpeed,_root.AIMERHITCHECKINTERVALS,12,12);
+               if(_loc16_ != undefined)
+               {
+                  _loc13_ = _loc2_._x + _loc2_.x;
+                  _loc14_ = _loc2_._y + _loc2_.y;
+                  _loc18_ = _loc16_.x;
+                  _loc19_ = _loc16_.y;
+                  _loc34_ = myTank.x;
+                  _loc36_ = myTank.y;
+                  _loc37_ = (_loc18_ - _loc13_) * (_loc18_ - _loc13_) + (_loc19_ - _loc14_) * (_loc19_ - _loc14_);
+                  _loc17_ = ((_loc34_ - _loc13_) * (_loc18_ - _loc13_) + (_loc36_ - _loc14_) * (_loc19_ - _loc14_)) / _loc37_;
+                  if(_loc17_ > 0 && _loc17_ < 1)
+                  {
+                     _loc33_ = Math.floor((_loc13_ + _loc17_ * (_loc18_ - _loc13_)) / _root.SCALE);
+                     _loc35_ = Math.floor((_loc14_ + _loc17_ * (_loc19_ - _loc14_)) / _root.SCALE);
+                     _loc3_ = _root.distancesForMaze[_loc10_][_loc9_][_loc33_][_loc35_];
+                     if(_loc3_ <= _loc15_)
+                     {
+                        _loc15_ = _loc3_;
+                        _loc7_ = {goal:"dodgeLaser",dir:{x:_loc16_.xSpeed,y:_loc16_.ySpeed},owner:_root.game["tank" + _loc12_],period:10,priority:1,updateContinuously:false,id:goalId++};
+                     }
+                  }
+               }
+               else
+               {
+                  _loc15_ = _loc3_;
+                  _loc7_ = {goal:"dodgeLaser",dir:{x:_loc2_.xSpeed,y:_loc2_.ySpeed},owner:_root.game["tank" + _loc12_],period:10,priority:1,updateContinuously:false,id:goalId++};
+               }
+            }
+         }
+      }
+      _loc12_ = _loc12_ + 1;
+   }
+   updateGoal(_loc7_);
+   var _loc8_;
+   var _loc22_;
+   var _loc23_;
+   var _loc39_;
+   switch(myTank.currentWeapon)
+   {
+      case "bullet":
+      case "laser":
+         if(myTank.bulletsFired < _root.settingsMaxBullets || myTank.currentWeapon == "laser")
+         {
+            _loc12_ = 0;
+            while(_loc12_ < _root.TANKS)
+            {
+               if(_root.game["tank" + _loc12_].alive && _root.game["tank" + _loc12_] != myTank)
+               {
+                  _loc8_ = _root.getShortestPathWithDistances(_root.maze,_root.distancesForMaze[_loc10_][_loc9_],_loc10_,_loc9_,_root.tankFields[_loc12_].x,_root.tankFields[_loc12_].y);
+                  if(_loc8_.length < LONGESTPATHTOSHOOT)
+                  {
+                     _loc7_ = {goal:"shootAfter",target:_root.game["tank" + _loc12_],period:10,priority:(_loc8_.length > LONGESTPATHTONOTHESITATETOSHOOT ? (LONGESTPATHTOSHOOT - _loc8_.length) / LONGESTPATHTOSHOOT * currentAggresiveness : 1),updateContinuously:false,id:goalId++};
+                     updateGoal(_loc7_);
+                  }
+               }
+               _loc12_ = _loc12_ + 1;
+            }
+         }
+         break;
+      case "frag":
+         if(!myTank.fragFired)
+         {
+            _loc12_ = 0;
+            while(_loc12_ < _root.TANKS)
+            {
+               if(_root.game["tank" + _loc12_].alive && _root.game["tank" + _loc12_] != myTank)
+               {
+                  _loc8_ = _root.getShortestPathWithDistances(_root.maze,_root.distancesForMaze[_loc10_][_loc9_],_loc10_,_loc9_,_root.tankFields[_loc12_].x,_root.tankFields[_loc12_].y);
+                  if(_loc8_.length < LONGESTPATHTOSHOOT)
+                  {
+                     _loc7_ = {goal:"shootAfter",target:_root.game["tank" + _loc12_],period:10,priority:(_loc8_.length > LONGESTPATHTONOTHESITATETOSHOOT ? (LONGESTPATHTOSHOOT - _loc8_.length) / LONGESTPATHTOSHOOT * currentAggresiveness : 1),updateContinuously:false,id:goalId++};
+                     updateGoal(_loc7_);
+                  }
+               }
+               _loc12_ = _loc12_ + 1;
+            }
+         }
+         else
+         {
+            _loc11_ = myTank.lastFrag;
+            _loc22_ = myTank.x - _loc11_.x;
+            _loc23_ = myTank.y - _loc11_.y;
+            _loc3_ = Math.sqrt(_loc22_ * _loc22_ + _loc23_ * _loc23_);
+            _loc39_ = checkPathForCollision(_loc11_.x,_loc11_.y,_loc22_ / _loc3_,_loc23_ / _loc3_,1,Math.ceil(_loc3_),Math.ceil(_loc3_));
+            if(_loc39_ != undefined || _loc3_ >= FRAGBOMBSAFETYDIST)
+            {
+               _loc12_ = 0;
+               while(_loc12_ < _root.TANKS)
+               {
+                  if(_root.game["tank" + _loc12_].alive && _root.game["tank" + _loc12_] != myTank)
+                  {
+                     _loc22_ = _root.game["tank" + _loc12_].x - _loc11_.x;
+                     _loc23_ = _root.game["tank" + _loc12_].y - _loc11_.y;
+                     _loc3_ = Math.sqrt(_loc22_ * _loc22_ + _loc23_ * _loc23_);
+                     if(_loc3_ <= FRAGBOMBDETONATEDIST)
+                     {
+                        _loc39_ = checkPathForCollision(_loc11_.x,_loc11_.y,_loc22_ / _loc3_,_loc23_ / _loc3_,1,Math.ceil(_loc3_),Math.ceil(_loc3_));
+                        if(_loc39_ == undefined)
+                        {
+                           _loc7_ = {goal:"detonate",period:1,priority:1,updateContiuously:false,id:goalId++};
+                           updateGoal(_loc7_);
+                        }
+                     }
+                  }
+                  _loc12_ = _loc12_ + 1;
+               }
+            }
+         }
+         break;
+      case "gatling":
+         if(myTank.gatlingReady)
+         {
+            _loc12_ = 0;
+            while(_loc12_ < _root.TANKS)
+            {
+               if(_root.game["tank" + _loc12_].alive && _root.game["tank" + _loc12_] != myTank)
+               {
+                  _loc8_ = _root.getShortestPathWithDistances(_root.maze,_root.distancesForMaze[_loc10_][_loc9_],_loc10_,_loc9_,_root.tankFields[_loc12_].x,_root.tankFields[_loc12_].y);
+                  if(_loc8_.length < LONGESTPATHTOSHOOT)
+                  {
+                     _loc7_ = {goal:"sprayBullets",target:_root.game["tank" + _loc12_],period:15,priority:(_loc8_.length > LONGESTPATHTONOTHESITATETOSHOOT ? (LONGESTPATHTOSHOOT - _loc8_.length) / LONGESTPATHTOSHOOT * currentAggresiveness : 1),updateContinuously:false,id:goalId++};
+                     updateGoal(_loc7_);
+                  }
+               }
+               _loc12_ = _loc12_ + 1;
+            }
+         }
+   }
+   var _loc5_;
+   var _loc6_;
+   var _loc4_;
+   var _loc21_;
+   if(_root.aliveCount > 1 && myTank.currentWeapon == "bullet" && myTank.bulletsFired == _root.settingsMaxBullets)
+   {
+      _loc5_ = new Array(_root.maze.length - 1);
+      _loc12_ = 0;
+      while(_loc12_ < _loc5_.length)
+      {
+         _loc5_[_loc12_] = new Array(_root.maze[_loc12_].length - 1);
+         _loc12_ = _loc12_ + 1;
+      }
+      _loc6_ = 0;
+      while(_loc6_ < _loc5_.length)
+      {
+         _loc4_ = 0;
+         while(_loc4_ < _loc5_[0].length)
+         {
+            _loc5_[_loc6_][_loc4_] = 0;
+            _loc4_ = _loc4_ + 1;
+         }
+         _loc6_ = _loc6_ + 1;
+      }
+      _loc12_ = 0;
+      while(_loc12_ < _root.TANKS)
+      {
+         if(_root.game["tank" + _loc12_].alive && _root.game["tank" + _loc12_] != myTank && _root.game["tank" + _loc12_].bulletsFired != _root.settingsMaxBullets)
+         {
+            _loc21_ = _root.distancesForMaze[_root.tankFields[_loc12_].x][_root.tankFields[_loc12_].y];
+            _loc6_ = 0;
+            while(_loc6_ < _loc5_.length)
+            {
+               _loc4_ = 0;
+               while(_loc4_ < _loc5_[0].length)
+               {
+                  _loc5_[_loc6_][_loc4_] += _loc21_[_loc6_][_loc4_];
+                  _loc4_ = _loc4_ + 1;
+               }
+               _loc6_ = _loc6_ + 1;
+            }
+         }
+         _loc12_ = _loc12_ + 1;
+      }
+      if(_loc5_[_loc10_][_loc9_] < LONGESTPATHTORUN)
+      {
+         _loc7_ = {goal:"runAway",dist:_loc5_,period:10,priority:(LONGESTPATHTORUN - _loc5_[_loc10_][_loc9_]) / LONGESTPATHTORUN * COWARDNESS * (myTank.bulletsFired / _root.settingsMaxBullets),updateContinuously:false,id:goalId++};
+         updateGoal(_loc7_);
+      }
+   }
+   if(myTank.hitSomething)
+   {
+      stuckTime = Math.min(stuckTime + 1,MAXSTUCKTIME);
+   }
+   else
+   {
+      stuckTime = 0;
+   }
+   _loc7_ = {goal:"backAway",period:5,priority:stuckTime / (MAXSTUCKTIME - 0.1),updateContinuously:false,id:goalId++};
+   updateGoal(_loc7_);
+   var _loc20_;
+   if(_root.aliveCount > 1)
+   {
+      _loc20_ = random(_root.TANKS);
+      while(_root.game["tank" + _loc20_] == myTank || !_root.game["tank" + _loc20_].alive)
+      {
+         _loc20_ = random(_root.TANKS);
+      }
+      if(_root.game["tank" + _loc20_] != myTank)
+      {
+         _loc7_ = {goal:"driveTo",period:10,priority:IDLEDRIVETOWARDENEMYPRIORITY,x:_root.tankFields[_loc20_].x,y:_root.tankFields[_loc20_].y,updateContinuously:false,id:goalId++};
+         updateGoal(_loc7_);
+      }
+   }
+   if(oldGoal.id != myGoal.id)
+   {
+      switch(myGoal.goal)
+      {
+         case "shootAfter":
+            trace("Goal: Shoot after " + myGoal.target);
+            currentAggresiveness = Math.max(0,currentAggresiveness - 0.2);
+            break;
+         case "sprayBullets":
+            trace("Goal: Spray bullets at " + myGoal.target);
+            currentAggresiveness = Math.max(0,currentAggresiveness - 0.1);
+            break;
+         case "detonate":
+            currentAggresiveness = Math.max(0,currentAggresiveness - 0.1);
+            break;
+         case "runAway":
+            trace("Goal: Run away");
+            break;
+         case "backAway":
+            break;
+         case "driveTo":
+            trace("Goal: Drive to " + myGoal.x + ", " + myGoal.y);
+            break;
+         case "dodgeBullet":
+            trace("Goal: Dodge bullet at " + myGoal.x + ", " + myGoal.y);
+            break;
+         case "dodgeFragbomb":
+         case "dodgeLaser":
+         case "driveAfter":
+         case "goForCrate":
+      }
+      return true;
+   }
+   currentAggresiveness = Math.min(AGGRESIVENESS,currentAggresiveness + AGGRESIVENESS / 50);
+   return myGoal.updateContinuously;
+}
+function decideActionsToAchieveGoal()
+{
+   myActionsForGoal = new Array();
+   var _loc10_ = Math.floor(myTank._x / _root.SCALE);
+   var _loc11_ = Math.floor(myTank._y / _root.SCALE);
+   var _loc4_;
+   var _loc8_;
+   var _loc7_;
+   var _loc6_;
+   var _loc2_;
+   var _loc12_;
+   var _loc13_;
+   var _loc19_;
+   var _loc28_;
+   var _loc5_;
+   var _loc3_;
+   var _loc17_;
+   var _loc14_;
+   var _loc9_;
+   var _loc26_;
+   var _loc24_;
+   var _loc20_;
+   var _loc21_;
+   var _loc18_;
+   var _loc16_;
+   var _loc15_;
+   var _loc27_;
+   var _loc25_;
+   var _loc22_;
+   var _loc23_;
+   var _loc29_;
+   var _loc30_;
+   switch(myGoal.goal)
+   {
+      case "shootAfter":
+         _loc4_ = myTank._rotation;
+         _loc8_ = false;
+         _loc7_ = _root.BULLETLIFETIME;
+         _loc6_ = _root.MOVIEWIDTH + _root.MOVIEHEIGHT;
+         _loc2_ = myTank._rotation;
+         _loc12_ = myGoal.target.x - myTank.x;
+         _loc13_ = myGoal.target.y - myTank.y;
+         _loc19_ = Math.sqrt(_loc12_ * _loc12_ + _loc13_ * _loc13_);
+         _loc28_ = checkPathForCollision(myTank.x,myTank.y,_loc12_ / _loc19_,_loc13_ / _loc19_,1,Math.ceil(_loc19_),Math.ceil(_loc19_));
+         if(_loc28_ == undefined)
+         {
+            _loc8_ = true;
+            _loc6_ = 0;
+            if(_loc12_ != 0)
+            {
+               if(_loc12_ > 0)
+               {
+                  _loc4_ = 90 + Math.atan(_loc13_ / _loc12_) * 180 / 3.141593;
+               }
+               else
+               {
+                  _loc4_ = -90 + Math.atan(_loc13_ / _loc12_) * 180 / 3.141593;
+               }
+            }
+            else if(_loc13_ > 0)
+            {
+               _loc4_ = 180;
+            }
+            else if(_loc13_ < 0)
+            {
+               _loc4_ = 0;
+            }
+            else
+            {
+               _loc4_ = _loc2_;
+            }
+            trace("Set shot to be a direct hitter with angle " + _loc4_);
+         }
+         if(!_loc8_)
+         {
+            _loc5_ = 1;
+            while(_loc5_ <= 3)
+            {
+               _loc3_ = checkBulletPath(_loc2_);
+               if(_loc3_.result == "HIT")
+               {
+                  _loc8_ = true;
+                  if(_loc3_.time < _loc7_)
+                  {
+                     _loc7_ = _loc3_.time;
+                     _loc6_ = 0;
+                     _loc4_ = _loc2_;
+                  }
+               }
+               else if(_loc3_.result == "NOTHING" && !_loc8_)
+               {
+                  if(_loc3_.closest < _loc6_)
+                  {
+                     _loc6_ = _loc3_.closest;
+                     _loc4_ = _loc2_;
+                  }
+               }
+               if(Math.random() < 0.5)
+               {
+                  _loc2_ += myTank.turnSpeed * _loc5_ * _loc5_;
+               }
+               else
+               {
+                  _loc2_ -= myTank.turnSpeed * _loc5_ * _loc5_;
+               }
+               if(_loc2_ < -180)
+               {
+                  _loc2_ = 360 + _loc2_;
+               }
+               if(_loc2_ > 180)
+               {
+                  _loc2_ -= 360;
+               }
+               _loc5_ = _loc5_ + 1;
+            }
+         }
+         trace(myTank.currentWeapon);
+         if(_loc8_ || _loc6_ < MAXCLOSESTDISTANCE / (myTank.currentWeapon != "laser" ? 1 : 2))
+         {
+            myActionsForGoal.push({action:"fireWeapon",delay:5});
+            myActionsForGoal.push({action:"turnTo",angle:_loc4_});
+         }
+         else if(_loc4_ != myTank._rotation)
+         {
+            myActionsForGoal.push({action:"turnTo",angle:_loc4_});
+         }
+         else
+         {
+            _loc4_ = myTank._rotation + 180;
+            if(_loc4_ > 180)
+            {
+               _loc4_ -= 360;
+            }
+            myActionsForGoal.push({action:"turnTo",angle:_loc4_});
+         }
+         break;
+      case "sprayBullets":
+         _loc4_ = myTank._rotation;
+         _loc8_ = false;
+         _loc7_ = _root.GATLINGLIFETIME;
+         _loc6_ = _root.MOVIEWIDTH + _root.MOVIEHEIGHT;
+         _loc2_ = myTank._rotation;
+         _loc5_ = 1;
+         while(_loc5_ <= 3)
+         {
+            _loc3_ = checkBulletPath(_loc2_);
+            if(_loc3_.result == "HIT")
+            {
+               _loc8_ = true;
+               if(_loc3_.time < _loc7_)
+               {
+                  _loc7_ = _loc3_.time;
+                  _loc6_ = 0;
+                  _loc4_ = _loc2_;
+               }
+            }
+            else if(_loc3_.result == "NOTHING" && !foundGoodShot)
+            {
+               if(_loc3_.closest < _loc6_)
+               {
+                  _loc6_ = _loc3_.closest;
+                  _loc4_ = _loc2_;
+               }
+            }
+            if(Math.random() < 0.5)
+            {
+               _loc2_ += myTank.turnSpeed * _loc5_ * _loc5_;
+            }
+            else
+            {
+               _loc2_ -= myTank.turnSpeed * _loc5_ * _loc5_;
+            }
+            if(_loc2_ < -180)
+            {
+               _loc2_ = 360 + _loc2_;
+            }
+            if(_loc2_ > 180)
+            {
+               _loc2_ -= 360;
+            }
+            _loc5_ = _loc5_ + 1;
+         }
+         if(_loc8_ || _loc6_ < MAXCLOSESTDISTANCE)
+         {
+            myActionsForGoal.push({action:"fireWeapon",delay:75});
+            myActionsForGoal.push({action:"turnTo",angle:_loc4_});
+         }
+         else if(_loc4_ != myTank._rotation)
+         {
+            myActionsForGoal.push({action:"turnTo",angle:_loc4_});
+         }
+         else
+         {
+            _loc4_ = myTank._rotation + 180;
+            if(_loc4_ > 180)
+            {
+               _loc4_ -= 360;
+            }
+            myActionsForGoal.push({action:"turnTo",angle:_loc4_});
+         }
+         break;
+      case "detonate":
+         myActionsForGoal.push({action:"fireWeapon",delay:1});
+         break;
+      case "driveTo":
+         _loc17_ = _root.distancesForMaze[_loc10_][_loc11_];
+         _loc14_ = _root.getShortestPathWithDistances(_root.maze,_loc17_,_loc10_,_loc11_,myGoal.x,myGoal.y);
+         pushActionsToFollowPath(_loc14_);
+         break;
+      case "runAway":
+         _loc17_ = myGoal.dist;
+         _loc9_ = _root.followGradientPathWithDistancesAndDeadEnds(_root.maze,_loc17_,_root.deadEnds,_loc10_,_loc11_,5);
+         pushActionsToFollowPath(_loc9_);
+         break;
+      case "backAway":
+         myActionsForGoal.push({action:"driveToPos",x:(_loc10_ + 0.5) * _root.SCALE,y:(_loc11_ + 0.5) * _root.SCALE,canReverse:false});
+         if(myTank.expandedHitCheck(myTank.hitPointsFront,1.1))
+         {
+            if(myTank.expandedHitCheck(myTank.hitPointsRear,1.1))
+            {
+               if(myTank.expandedHitCheck(myTank.hitPointsLeft,1.3))
+               {
+                  myActionsForGoal.push({action:"backupAndTurn",dist:5,dir:"left"});
+               }
+               else
+               {
+                  myActionsForGoal.push({action:"backupAndTurn",dist:5,dir:"right"});
+               }
+            }
+            else
+            {
+               myActionsForGoal.push({action:"backup",dist:3});
+            }
+         }
+         else if(myTank.expandedHitCheck(myTank.hitPointsRear,1.1))
+         {
+            if(myTank.expandedHitCheck(myTank.hitPointsFront,1.1))
+            {
+               if(myTank.expandedHitCheck(myTank.hitPointsLeft,1.3))
+               {
+                  myActionsForGoal.push({action:"backupAndTurn",dist:5,dir:"left"});
+               }
+               else
+               {
+                  myActionsForGoal.push({action:"backupAndTurn",dist:5,dir:"right"});
+               }
+            }
+            else
+            {
+               myActionsForGoal.push({action:"forward",dist:3});
+            }
+         }
+         else
+         {
+            myActionsForGoal.push({action:"backup",dist:3});
+         }
+         break;
+      case "dodgeBullet":
+         _loc26_ = Math.floor(myGoal.x / _root.SCALE);
+         _loc24_ = Math.floor(myGoal.y / _root.SCALE);
+         _loc9_ = _root.followGradientPathWithDistancesAndDeadEnds(_root.maze,_root.distancesForMaze[_loc26_][_loc24_],_root.deadEnds,_loc10_,_loc11_,5);
+         if(myGoal.t < myGoal.maxTime / 3 && myGoal.dist < myGoal.maxDist / 5 || _loc9_.length <= 1)
+         {
+            if(_loc9_.length <= 1 && !(myGoal.t < myGoal.maxTime / 3 && myGoal.dist < myGoal.maxDist / 5))
+            {
+               trace("I was cornered!");
+            }
+            _loc20_ = myTank._rotation;
+            if(myGoal.dir.x != 0)
+            {
+               if(myGoal.dir.x > 0)
+               {
+                  _loc4_ = 90 + Math.atan(myGoal.dir.y / myGoal.dir.x) * 180 / 3.141593;
+               }
+               else
+               {
+                  _loc4_ = -90 + Math.atan(myGoal.dir.y / myGoal.dir.x) * 180 / 3.141593;
+               }
+            }
+            else if(myGoal.dir.y > 0)
+            {
+               _loc4_ = 180;
+            }
+            else if(myGoal.dir.y < 0)
+            {
+               _loc4_ = 0;
+            }
+            else
+            {
+               _loc4_ = _loc20_;
+            }
+            if(Math.abs(_loc4_ - _loc20_) > 90 && Math.abs(_loc4_ - _loc20_) < 270)
+            {
+               _loc4_ += 180;
+               if(_loc4_ > 180)
+               {
+                  _loc4_ -= 360;
+               }
+            }
+            _loc4_ = Math.round(_loc4_ / myTank.turnSpeed) * myTank.turnSpeed;
+            myActionsForGoal.push({action:"turnTo",angle:_loc4_});
+            if(myGoal.dist < _root.SCALE / 4)
+            {
+               _loc21_ = Math.sqrt(myGoal.dir.x * myGoal.dir.x + myGoal.dir.y * myGoal.dir.y);
+               _loc18_ = {x:(- myGoal.dir.y) / _loc21_,y:myGoal.dir.x / _loc21_};
+               _loc16_ = {x:myGoal.closest.x + _loc18_.x * _root.SCALE / 2,y:myGoal.closest.y + _loc18_.y * _root.SCALE / 2};
+               _loc15_ = {x:myGoal.closest.x - _loc18_.x * _root.SCALE / 2,y:myGoal.closest.y - _loc18_.y * _root.SCALE / 2};
+               _loc27_ = Math.sqrt((myTank.x - _loc16_.x) * (myTank.x - _loc16_.x) + (myTank.y - _loc16_.y) * (myTank.y - _loc16_.y));
+               _loc25_ = Math.sqrt((myTank.x - _loc15_.x) * (myTank.x - _loc15_.x) + (myTank.y - _loc15_.y) * (myTank.y - _loc15_.y));
+               if(_loc27_ < _loc25_)
+               {
+                  myActionsForGoal.push({action:"driveToPos",x:_loc16_.x,y:_loc16_.y,canReverse:true});
+               }
+               else
+               {
+                  myActionsForGoal.push({action:"driveToPos",x:_loc15_.x,y:_loc15_.y,canReverse:true});
+               }
+            }
+         }
+         else
+         {
+            pushActionsToFollowPath(_loc9_);
+         }
+         tryToRetaliate();
+         break;
+      case "dodgeFragbomb":
+         _loc22_ = Math.floor(myGoal.frag.x / _root.SCALE);
+         _loc23_ = Math.floor(myGoal.frag.y / _root.SCALE);
+         _loc9_ = _root.followGradientPathWithDistancesAndDeadEnds(_root.maze,_root.distancesForMaze[_loc22_][_loc23_],_root.deadEnds,_loc10_,_loc11_,5);
+         if(_loc9_.length > 1)
+         {
+            pushActionsToFollowPath(_loc9_);
+         }
+         else
+         {
+            _loc9_ = _root.followGradientPathWithDistances(_root.maze,_root.distancesForMaze[_loc22_][_loc23_],_loc10_,_loc11_,5);
+            pushActionsToFollowPath(_loc9_);
+         }
+         tryToRetaliate();
+         break;
+      case "dodgeLaser":
+         _loc29_ = Math.floor(myGoal.owner.x / _root.SCALE);
+         _loc30_ = Math.floor(myGoal.owner.y / _root.SCALE);
+         _loc9_ = _root.followGradientPathWithDistancesAndDeadEnds(_root.maze,_root.distancesForMaze[_loc29_][_loc30_],_root.deadEnds,_loc10_,_loc11_,2);
+         pushActionsToFollowPath(_loc9_);
+         tryToRetaliate();
+         break;
+      case "goForCrate":
+         _loc17_ = _root.distancesForMaze[_loc10_][_loc11_];
+         _loc14_ = _root.getShortestPathWithDistances(_root.maze,_loc17_,_loc10_,_loc11_,myGoal.x,myGoal.y);
+         myActionsForGoal.push({action:"driveToPos",x:(_loc14_[_loc14_.length - 1].x + 0.5) * _root.SCALE,y:(_loc14_[_loc14_.length - 1].y + 0.5) * _root.SCALE,canReverse:true});
+         pushActionsToFollowPath(_loc14_);
+         break;
+      case "idle":
+         myActionsForGoal.push({action:"idle"});
+      default:
+         return;
+   }
+}
+function setInputToDoActions()
+{
+   var _loc7_ = Math.floor(myTank._x / _root.SCALE);
+   var _loc6_ = Math.floor(myTank._y / _root.SCALE);
+   action = myActionsForGoal.pop();
+   switch(action.action)
+   {
+      case "driveToField":
+         if(Math.abs(myTank._x - (action.x + 0.5) * _root.SCALE) > _root.SCALE / 3 || Math.abs(myTank._y - (action.y + 0.5) * _root.SCALE) > _root.SCALE / 3)
+         {
+            myActionsForGoal.push(action);
+         }
+         break;
+      case "turnTo":
+         if(Math.abs(myTank._rotation - action.angle) >= myTank.turnSpeed)
+         {
+            myActionsForGoal.push(action);
+         }
+         break;
+      case "fireWeapon":
+         if(action.delay != 0)
+         {
+            action.delay--;
+            myActionsForGoal.push(action);
+         }
+         break;
+      case "driveToPos":
+         if(Math.abs(myTank._x - action.x) > _root.SCALE / 4 || Math.abs(myTank._y - action.y) > _root.SCALE / 4)
+         {
+            myActionsForGoal.push(action);
+         }
+         break;
+      case "forward":
+         if(action.dist != 0)
+         {
+            action.dist--;
+            myActionsForGoal.push(action);
+         }
+         break;
+      case "forwardAndTurn":
+         if(action.dist != 0)
+         {
+            action.dist--;
+            myActionsForGoal.push(action);
+         }
+      case "backup":
+         if(action.dist != 0)
+         {
+            action.dist--;
+            myActionsForGoal.push(action);
+         }
+         break;
+      case "backupAndTurn":
+         if(action.dist != 0)
+         {
+            action.dist--;
+            myActionsForGoal.push(action);
+         }
+         break;
+      case "idle":
+         myActionsForGoal.push(action);
+   }
+   action = myActionsForGoal[myActionsForGoal.length - 1];
+   var _loc3_;
+   var _loc2_;
+   var _loc5_;
+   var _loc4_;
+   switch(action.action)
+   {
+      case "driveToField":
+         _loc3_ = myTank._rotation;
+         if(_loc7_ > action.x)
+         {
+            _loc2_ = -90;
+         }
+         else if(_loc7_ < action.x)
+         {
+            _loc2_ = 90;
+         }
+         else if(_loc6_ > action.y)
+         {
+            _loc2_ = 0;
+         }
+         else if(_loc6_ < action.y)
+         {
+            _loc2_ = 180;
+         }
+         else
+         {
+            _loc2_ = _loc3_;
+         }
+         if(_loc2_ > _loc3_)
+         {
+            if(Math.abs(_loc2_ - _loc3_) > 180)
+            {
+               myTank.turnLeft = true;
+               myTank.turnRight = false;
+            }
+            else
+            {
+               myTank.turnLeft = false;
+               myTank.turnRight = true;
+            }
+         }
+         else if(_loc2_ < _loc3_)
+         {
+            if(Math.abs(_loc2_ - _loc3_) > 180)
+            {
+               myTank.turnLeft = false;
+               myTank.turnRight = true;
+            }
+            else
+            {
+               myTank.turnLeft = true;
+               myTank.turnRight = false;
+            }
+         }
+         else
+         {
+            myTank.turnLeft = false;
+            myTank.turnRight = false;
+         }
+         if(Math.abs(_loc2_ - _loc3_) > 90 && Math.abs(_loc2_ - _loc3_) < 270)
+         {
+            myTank.forward = false;
+            myTank.backup = false;
+         }
+         else
+         {
+            myTank.forward = true;
+            myTank.backup = false;
+         }
+         myTank.fire = false;
+         return;
+      case "turnTo":
+         _loc3_ = myTank._rotation;
+         _loc2_ = action.angle;
+         if(_loc2_ > _loc3_)
+         {
+            if(Math.abs(_loc2_ - _loc3_) > 180)
+            {
+               myTank.turnLeft = true;
+               myTank.turnRight = false;
+            }
+            else
+            {
+               myTank.turnLeft = false;
+               myTank.turnRight = true;
+            }
+         }
+         else if(_loc2_ < _loc3_)
+         {
+            if(Math.abs(_loc2_ - _loc3_) > 180)
+            {
+               myTank.turnLeft = false;
+               myTank.turnRight = true;
+            }
+            else
+            {
+               myTank.turnLeft = true;
+               myTank.turnRight = false;
+            }
+         }
+         else
+         {
+            myTank.turnLeft = false;
+            myTank.turnRight = false;
+         }
+         myTank.forward = false;
+         myTank.backup = false;
+         myTank.fire = false;
+         return;
+      case "fireWeapon":
+         myTank.turnLeft = false;
+         myTank.turnRight = false;
+         myTank.forward = false;
+         myTank.backup = false;
+         myTank.fire = true;
+         return;
+      case "driveToPos":
+         _loc3_ = myTank._rotation;
+         _loc5_ = false;
+         _loc4_ = {x:action.x - myTank._x,y:action.y - myTank._y};
+         if(_loc4_.x != 0)
+         {
+            if(_loc4_.x > 0)
+            {
+               _loc2_ = 90 + Math.atan(_loc4_.y / _loc4_.x) * 180 / 3.141593;
+            }
+            else
+            {
+               _loc2_ = -90 + Math.atan(_loc4_.y / _loc4_.x) * 180 / 3.141593;
+            }
+         }
+         else if(_loc4_.y > 0)
+         {
+            _loc2_ = 180;
+         }
+         else if(_loc4_.y < 0)
+         {
+            _loc2_ = 0;
+         }
+         else
+         {
+            _loc2_ = _loc3_;
+         }
+         _loc2_ = myTank.turnSpeed * Math.round(_loc2_ / myTank.turnSpeed);
+         if(action.canReverse)
+         {
+            if(Math.abs(_loc2_ - _loc3_) > 90 && Math.abs(_loc2_ - _loc3_) < 270)
+            {
+               _loc5_ = true;
+               _loc2_ += 180;
+               if(_loc2_ > 180)
+               {
+                  _loc2_ -= 360;
+               }
+            }
+         }
+         if(_loc2_ > _loc3_)
+         {
+            if(Math.abs(_loc2_ - _loc3_) > 180)
+            {
+               myTank.turnLeft = Math.abs(_loc2_ - _loc3_) < 360 - myTank.turnSpeed ? true : false;
+               myTank.turnRight = false;
+            }
+            else
+            {
+               myTank.turnLeft = false;
+               myTank.turnRight = Math.abs(_loc2_ - _loc3_) > myTank.turnSpeed ? true : false;
+            }
+         }
+         else if(_loc2_ < _loc3_)
+         {
+            if(Math.abs(_loc2_ - _loc3_) > 180)
+            {
+               myTank.turnLeft = false;
+               myTank.turnRight = Math.abs(_loc2_ - _loc3_) < 360 - myTank.turnSpeed ? true : false;
+            }
+            else
+            {
+               myTank.turnLeft = Math.abs(_loc2_ - _loc3_) > myTank.turnSpeed ? true : false;
+               myTank.turnRight = false;
+            }
+         }
+         else
+         {
+            myTank.turnLeft = false;
+            myTank.turnRight = false;
+         }
+         if(Math.abs(_loc2_ - _loc3_) > 45 && Math.abs(_loc2_ - _loc3_) < 315)
+         {
+            myTank.forward = false;
+            myTank.backup = false;
+         }
+         else
+         {
+            myTank.forward = !_loc5_;
+            myTank.backup = _loc5_;
+         }
+         myTank.fire = false;
+         return;
+      case "forward":
+         myTank.turnLeft = false;
+         myTank.turnRight = false;
+         myTank.forward = true;
+         myTank.backup = false;
+         myTank.fire = false;
+         return;
+      case "forwardAndTurn":
+         myTank.turnLeft = action.dir == "left";
+         myTank.turnRight = action.dir == "right";
+         myTank.forward = true;
+         myTank.backup = false;
+         myTank.fire = false;
+         return;
+      case "backup":
+         myTank.turnLeft = false;
+         myTank.turnRight = false;
+         myTank.forward = false;
+         myTank.backup = true;
+         myTank.fire = false;
+         return;
+      case "backupAndTurn":
+         myTank.turnLeft = action.dir == "left";
+         myTank.turnRight = action.dir == "right";
+         myTank.forward = false;
+         myTank.backup = true;
+         myTank.fire = false;
+         return;
+      case "idle":
+         myTank.turnLeft = false;
+         myTank.turnRight = false;
+         myTank.forward = false;
+         myTank.backup = false;
+         myTank.fire = false;
+         return;
+      default:
+         myTank.turnLeft = false;
+         myTank.turnRight = false;
+         myTank.forward = false;
+         myTank.backup = false;
+         myTank.fire = false;
+         myGoal.period = 0;
+         return;
+   }
+}
+var myTank;
+var myGoal = {goal:"idle",priority:0,period:15,id:0,updateContinuously:true};
+var myActionsForGoal;
+AGGRESIVENESS = 0.5;
+COWARDNESS = 0.7;
+GREEDY = 1;
+LONGESTPATHTOSHOOT = 7;
+LONGESTPATHTONOTHESITATETOSHOOT = 2;
+FRAGBOMBSAFETYDIST = 3 * _root.SCALE;
+FRAGBOMBDETONATEDIST = 3 * _root.SCALE;
+LONGESTPATHTORUN = 10;
+MAXSTUCKTIME = 1;
+stuckTime = 0;
+currentAggresiveness = AGGRESIVENESS;
+IDLEDRIVETOWARDENEMYPRIORITY = 0.1;
+IDLEDRIVEPRIORITY = 0.1;
+MAXCLOSESTCELLDISTANCE = 2;
+MAXCLOSESTDISTANCE = _root.SCALE * MAXCLOSESTCELLDISTANCE;
+MAXTIMETODODGEBULLET = 75;
+MAXDISTTODODGEBULLET = 4 * _root.SCALE;
+MAXCELLDISTTODODGEBULLET = MAXTIMETODODGEBULLET * _root.BULLETSPEED / 50;
+MAXCELLDISTTODODGEFRAGBOMB = 5;
+MAXTIMETODODGEFRAGBOMBFRAGMENT = 50;
+MAXDISTTODODGEFRAGBOMBFRAGMENT = 3 * _root.SCALE;
+MAXCELLDISTTODODGEFRAGBOMBFRAGMENT = MAXTIMETODODGEFRAGBOMBFRAGMENT * (_root.FRAGSPEED + 4) / 50;
+MAXTIMETODODGEGATLINGBULLET = 75;
+MAXDISTTODODGEGATLINGBULLET = 3 * _root.SCALE;
+MAXCELLDISTTODODGEGATLINGBULLET = MAXTIMETODODGEGATLINGBULLET * _root.GATLINGSPEED / 50;
+MAXCELLDISTTODODGELASER = 2;
+MAXCELLDISTTOGOFORCRATE = 10;
+var goalId = 1;
+
+// END DefineSprite_272_tankTroubleAI
+  myTank=tank;
+  return function frame(){
+    if(makeDecisionsAndUpdateGoal())decideActionsToAchieveGoal();
+    setInputToDoActions();
+  };
+}
+global.WolfLegacy=Object.freeze({createBrain,calcReachable,findDeadEnds,calcDistances,getShortestPathWithDistances,followGradientPathWithDistances,followGradientPathWithDistancesAndDeadEnds});
+})(globalThis);
+
+</script>
+<script>
+/* Translate the arena's state and buttons to and from the old movie clip.
+   All goal, path, action and timing decisions live in wolf-original.js. */
+(function(global){
+  'use strict';
+  const legacy=global.WolfLegacy,{BODY,idle}=global.TankArena;
+  const FPS=25, DEG=180/Math.PI;
+  const settings={
+    MOVIEWIDTH:692,MOVIEHEIGHT:480,settingsMaxBullets:5,
+    BULLETSPEED:4.5,BULLETLIFETIME:250,BULLETDEADLY:0,FRAGSPEED:4.5,
+    GATLINGSPEED:5.5,GATLINGLIFETIME:125,BULLETHITCHECKINTERVALS:7,
+    FRAGHITCHECKINTERVALS:7,GATLINGHITCHECKINTERVALS:7,AIMERHITCHECKINTERVALS:100
+  };
+
+  // In AS2, reading a property of an absent object returns undefined.
+  // Preserve this on empty action stacks and on the edge of the escape grid.
+  const empty=Object.freeze({});
+  class ClipArray extends Array {
+    constructor(...args){
+      super(...args);
+      if(args.length===1 && typeof args[0]==='number')return new Proxy(this,{
+        get:(a,k)=>k===String(a.length)?empty:a[k]
+      });
+    }
+    pop(){return super.pop()??empty;}
+    get [-1](){return empty;}
+  }
+  const maps=new WeakMap();
+  function mapFor(g){
+    const m=g.maze;
+    if(maps.has(m))return maps.get(m);
+    const {cols,rows}=m,SCALE=Math.min(400/(rows+.125),692/(cols+.125));
+    const grid=fn=>Array.from({length:cols},(_,x)=>Array.from({length:rows},(_,y)=>fn(x,y)));
+    // Keep the actual lengths. Legacy code probes one cell outside the
+    // map before it checks bounds, including when looking up diagonal paths.
+    const maze={length:cols,[cols]:{},[-1]:{}};
+    for(let x=0;x<cols;x++){
+      const column=maze[x]={length:rows,[-1]:[0,1,1]};
+      for(let y=0;y<rows;y++){
+        const n=x+cols*y,links=m.links[n];
+        column[y]=[1,+!links.includes(n+cols),+!links.includes(n-1)];
+        maze[cols][y]=maze[-1][y]=[0,1,1];
+      }
+    }
+    const start=g.tanks[0];
+    const reachable=legacy.calcReachable(maze,Math.floor(start.x),Math.floor(start.y));
+    const deadEnds=legacy.findDeadEnds(maze,reachable);
+    const distancesForMaze=grid((x,y)=>{
+      const table=legacy.calcDistances(maze,x,y);
+      // A projected point can leave the maze. Its distance is unknown.
+      return new Proxy(table,{get:(a,k)=>a[k]??empty});
+    });
+    const bins=grid((x,y)=>m.walls.filter(w=>w.x1<=x+1 && w.x2>=x && w.y1<=y+1 && w.y2>=y));
+    const mazemc={hitTest(px,py){
+      const x=px/SCALE,y=py/SCALE;
+      if(x<=0||y<=0||x>=cols||y>=rows)return true;
+      if(!Number.isFinite(x+y))return false;
+      return !m.fits(x,y,1e-8,bins[Math.floor(x)][Math.floor(y)]);
+    }};
+    const result={SCALE,maze,deadEnds,distancesForMaze,mazemc};
+    maps.set(m,result);
+    return result;
+  }
+
+  function tankClip(g,t,s){
+    return {
+      turnSpeed:global.TankTactics.TURN*DEG/FPS,
+      hitPointsFront:0,hitPointsRear:Math.PI,hitPointsLeft:-Math.PI/2,
+      expandedHitCheck(offset,factor){
+        const a=t.a+offset,d=BODY*(factor-1);
+        return !g.maze.fits(t.x+Math.cos(a)*d,t.y+Math.sin(a)*d,BODY);
+      },
+      hitTest(x,y,shape){
+        const dx=x/s-t.x,dy=y/s-t.y;
+        return shape?dx*dx+dy*dy<=BODY*BODY:Math.abs(dx)<=BODY && Math.abs(dy)<=BODY;
+      }
+    };
+  }
+  function aimer(g,t,s,clips){
+    const [x,y,endX,endY]=g.laserPath(t,3.6,true).at(-1);
+    const target=g.tanks.find(v=>v.alive && Math.hypot(endX-v.x,endY-v.y)<=BODY+1e-7);
+    const dir=Math.atan2(endY-y,endX-x),dx=Math.cos(dir)*s/50,dy=Math.sin(dir)*s/50;
+    return {_x:t.x*s,_y:t.y*s,x:(endX-t.x)*s,y:(endY-t.y)*s,
+      xSpeed:dx,ySpeed:dy,hit:clips[target?.id],hitXSpeed:dx,hitYSpeed:dy};
+  }
+  function snapshot(g,root,clips){
+    const s=root.SCALE;
+    const scene=root.game={_x:0,_y:0,mazemc:root.mazemc,mazebg:{}};
+    root.aliveCount=0;
+    for(const t of g.tanks){
+      const c=scene['tank'+t.id]=clips[t.id];
+      const dx=t.x-c.x/s,dy=t.y-c.y/s;
+      c.hitSomething=!!(c.forward||c.backup) && Math.hypot(dx,dy)<1e-6;
+      c.x=c._x=t.x*s;c.y=c._y=t.y*s;
+      c._rotation=Math.atan2(Math.cos(t.a),-Math.sin(t.a))*DEG;
+      c.alive=t.alive;if(t.alive)root.aliveCount++;
+      root.tankFields[t.id]={x:Math.floor(t.x),y:Math.floor(t.y)};
+      c.bulletsFired=g.count(t.id);
+      // Only the original four fire interfaces are exposed. Other pickups
+      // use the ordinary button. Arena.fire owns their effects and limits.
+      c.currentWeapon=({rapid:'gatling',frag:'frag',laser:'laser'})[t.item]||'bullet';
+      c.gatlingReady=t.item==='rapid'&&!t.rapid;
+      c.fragFired=false; // This arena detonates fragments automatically.
+      c.currentEquipment=t.item==='laser'?'aimer':undefined;
+      c.equipment=c.currentEquipment?aimer(g,t,s,clips):undefined;
+    }
+    for(let j=g.items.length-1;j>=0;j--){
+      const item=g.items[j];
+      scene.mazebg['crate'+j]={_x:item.x*s,_y:item.y*s};
+    }
+    for(let j=g.bullets.length-1;j>=0;j--){
+      const b=g.bullets[j];
+      if(b.gone)continue;
+      const name=({frag:'frag',fragment:'fragfragment',rapid:'gatlingBullet',seeker:'homing'})[b.kind]||'bullet';
+      const speed=b.speed*s/FPS/7;
+      scene[name+j]={x:b.x*s,y:b.y*s,xSpeed:b.dx*speed,ySpeed:b.dy*speed,
+        lifetime:(b.life-b.age)*FPS,active:true};
+    }
+  }
+
+  class WolfPilot {
+    constructor(id){this.id=id;}
+    init(g){
+      this.map=g.maze;
+      this.root={...settings,...legacy,...mapFor(g),TANKS:g.tanks.length,tankFields:[]};
+      this.clips=g.tanks.map(t=>tankClip(g,t,this.root.SCALE));
+      this.tick=legacy.createBrain(this.root,this.clips[this.id],ClipArray);
+      this.elapsed=0;this.buttons=idle();
+    }
+    control(g,dt){
+      if(!g.tanks[this.id].alive)return idle();
+      if(this.map!==g.maze)this.init(g);
+      this.elapsed+=dt*FPS;
+      let press=0;
+      if(this.elapsed>=1-1e-9){
+        this.elapsed-=1;
+        snapshot(g,this.root,this.clips);
+        this.tick();
+        const c=this.clips[this.id];
+        press=Number(c.fire&&!this.buttons.held);
+        this.buttons={drive:+c.forward-+c.backup,turn:+c.turnRight-+c.turnLeft,held:c.fire};
+      }
+      return {...this.buttons,press};
+    }
+  }
+  global.WolfPilot=WolfPilot;
 })(globalThis);
 
 </script>
@@ -4686,7 +7560,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
 /* Embedded by build-release.cjs. Version checks never drive the simulation. */
 (function () {
   'use strict';
-  const current = {"version":"1.3.0","date":"2026-11-15","title":"优化人机反击","notes":["优化了人机躲避追踪弹的逻辑，提高了反击的准确性。","优化了人机在耗尽子弹时的逻辑"],"build":"75362de761108033"};
+  const current = {"version":"1.7.0","date":"2026-12-14","title":"困难人机学会争夺道具和利用地形","notes":["困难人机会预判对手抢道具的路线，选择拦截、抢先拾取或提前躲避激光。","有把握时会利用反弹消耗护盾换取新盾或激光，也会利用护盾掩护进攻。","加强岔路封锁、死胡同脱困和被追踪弹锁定后的转弯诱导。黑狼保持原有打法。"],"build":"5326a142f8c0f1df"};
   let hooks, latest = null, checking = false, refreshing = false, prompted = '', error = '';
   const notice = document.createElement('aside');
   notice.id = 'release-notice';
@@ -4840,6 +7714,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
   let names=['玩家 1','GPT'],game=new Game(),inputs=[idle(),idle()],keys=new Set(),last=0,debt=0;
   let stickPointer=null,triggerPointer=null,stickAim=null,stickForce=0,savedKey='tank-arena:last-session:v1';
   let dirty=true;
+  const stick=$('stick'),moveZone=$('move-zone'),trigger=$('trigger');
   let watchSpeed=1;
   function setSpeed(speed){
     watchSpeed=speed;
@@ -4866,8 +7741,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
     try{localStorage.setItem(savedKey,JSON.stringify({names:[...names],score:[...game.score],mode,date:Date.now()}));}catch{}
   }
   function resetInput(){
-    keys.clear();inputs=[idle(),idle()];stickPointer=null;triggerPointer=null;stickAim=null;stickForce=0;
-    $('stick').firstElementChild.style.transform='';$('trigger').classList.remove('down');
+    clearTouch();keys.clear();inputs=[idle(),idle()];
     if(mode!=='watch')for(const t of game.tanks)if(t.rapid){t.rapid=null;t.item=null;}
   }
   function action(label,fn,cls='action'){
@@ -4900,6 +7774,9 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
     display();row.append(label,value,slider);
   }
   function deviceScreen(){
+    hideScreenHint();
+    if(device==='mobile' && gameFullscreen())void setFullscreen(false);
+    device='';
     document.body.classList.remove('mobile');view='device';section('选择游戏设备','选择你的操作方式，进入迷宫对战。');
     const cards=group('cards');
     for(const [type,label,hint] of [['pc','电脑','键盘操作'],['mobile','手机','横屏触控']]){
@@ -4913,6 +7790,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
     }
   }
   const difficulties={easy:'简单',medium:'中等',hard:'困难'};
+  const opponents={...difficulties,wolf:'黑狼'};
   const watchColors=['橙','白','蓝','紫','绿'];
   function modeScreen(){
     view='mode';section('选择游戏模式');
@@ -4920,14 +7798,15 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
     panelBody.append(action('← 返回设备选择',deviceScreen,'back'));
   }
   function battleScreen(){
-    view='battle';section(device==='pc'?'选择对战方式':'选择人机对手',device==='pc'?'共用一副键盘，或挑战本地人机。':'左轮盘移动和转向，右侧按钮开火。');
+    view='battle';section(device==='pc'?'选择对战方式':'选择人机对手',device==='pc'?'共用一副键盘，或挑战本地人机。':'推动地图左侧的固定轮盘移动和转向，右手点按开火。');
     const list=group('stack');
     if(device==='pc')list.append(action('同屏双人',()=>colorScreen('duel')));
     for(const [key,label] of Object.entries(difficulties))list.append(action('挑战 GPT · '+label,()=>colorScreen(key),key==='hard'?'action primary':'action'));
+    list.append(action('挑战黑狼',()=>colorScreen('wolf')));
     panelBody.append(action('← 返回模式选择',modeScreen,'back'));
   }
   function watchScreen(rematch=false){
-    view='pair';section('选择观战阵容',rematch?'开始新对局后，各方比分从零计起。':'选择参战数量，再为每台坦克设置难度。');
+    view='pair';section('选择观战阵容',rematch?'开始新对局后，各方比分从零计起。':'为每台坦克选择 GPT 难度或黑狼。');
     const levels=rematch?[...game.options.botLevels]:['medium','hard'];
     const countRow=group('bot-count'),count=document.createElement('select'),caption=document.createElement('label');
     count.id='bot-count';caption.htmlFor=count.id;caption.textContent='参战数量';
@@ -4938,11 +7817,12 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       levels[id]??='medium';
       const field=document.createElement('fieldset'),legend=document.createElement('legend');
       field.className='bot-level';field.style.setProperty('--paint',TankArt.swatches[color]);
-      legend.textContent=color+'方 GPT';field.append(legend);
-      for(const [key,title] of Object.entries(difficulties)){
+      const showPilot=()=>{legend.textContent=color+'方 '+(levels[id]==='wolf'?'黑狼':'GPT');};
+      showPilot();field.append(legend);
+      for(const [key,title] of Object.entries(opponents)){
         const label=document.createElement('label'),radio=document.createElement('input'),text=document.createElement('span');
         radio.type='radio';radio.name='level-'+id;radio.value=key;radio.checked=levels[id]===key;
-        radio.onchange=()=>{levels[id]=key;};text.textContent=title;
+        radio.onchange=()=>{levels[id]=key;showPilot();};text.textContent=title;
         label.append(radio,text);field.append(label);
       }
       roster.append(field);
@@ -4955,8 +7835,9 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
   function colorScreen(which){
     view='colors';
     const duel=which==='duel', {swatches}=TankArt;
-    section('选择坦克颜色',duel?'为两位玩家选择车身颜色。':'选择你的车身颜色。GPT 使用白色坦克。');
-    const selected=['橙',duel?'蓝':'白'],buttons=[];
+    const wolf=which==='wolf';
+    section('选择坦克颜色',duel?'为两位玩家选择车身颜色。':wolf?'黑狼使用黑色坦克，请选择你的车身颜色。':'选择你的车身颜色。GPT 使用白色坦克。');
+    const selected=['橙',duel?'蓝':wolf?'黑':'白'],buttons=[];
     for(let id=0;id<(duel?2:1);id++){
       const row=group('color-row'),label=document.createElement('strong');label.textContent=duel?'玩家 '+(id+1):'我的坦克';row.append(label);
       const choices=document.createElement('div');choices.className='swatches';row.append(choices);
@@ -4977,6 +7858,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
     view='play';panel.close();last=0;debt=0;running=true;resetInput();$('board').focus();release.sync();
   }
   function start(which,colors,botLevels){
+    if(device==='mobile' && !active)void setFullscreen(true);
     mode=which;active=true;ending=0;
     const seats=botLevels?.length ?? 2,board=document.querySelector('.scoreboard');
     board.classList.toggle('multi',seats>2);
@@ -4993,12 +7875,13 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
       TankArt.drawPortrait(c,i);c.parentElement.style.setProperty('--paint',TankArt.colors[i]);
     });
     const watching=mode==='watch';
-    names=watching?botLevels.map((level,i)=>colors[i]+'方 GPT · '+difficulties[level]):['玩家 1',mode==='duel'?'玩家 2':'GPT'];
+    const opponent=mode==='duel'?'玩家 2':mode==='wolf'?'黑狼':'GPT';
+    names=watching?botLevels.map((level,i)=>colors[i]+'方 '+(level==='wolf'?'黑狼':'GPT · '+difficulties[level])):['玩家 1',opponent];
     game=new Game(watching?{botLevels}:{bot:mode!=='duel',difficulty:mode,stickSensitivity:device==='mobile'?stickSensitivity:undefined});
     document.body.classList.toggle('watching',watching);
     setSpeed(1);$('watch-speed').hidden=!watching;
     $('touch-controls').hidden=watching||device!=='mobile';
-    $('mode-label').textContent=watching?'观战模式':mode==='duel'?'同屏双人':'本地人机 · '+difficulties[mode];
+    $('mode-label').textContent=watching?'观战模式':mode==='duel'?'同屏双人':'本地人机 · '+opponents[mode];
     names.forEach((name,i)=>{$('name'+i).textContent=name;});play();sync();
   }
   function exitMatch(){
@@ -5042,19 +7925,71 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
     keys.delete(e.code);const i=playerFor(e.code);
     if(i>=0 && running && mode!=='watch' && device==='pc')fireEdge(i,i===1&&(keys.has('Enter')||keys.has('NumpadEnter')));
   });
+  const portrait=matchMedia('(orientation: portrait)');
+  let hintTimer,screenPending=false;
+  function gameFullscreen(){
+    return (document.fullscreenElement || document.webkitFullscreenElement)===document.documentElement;
+  }
+  function hideScreenHint(){clearTimeout(hintTimer);$('screen-hint').hidden=true;}
+  function syncFullscreen(){
+    const on=gameFullscreen();
+    $('fullscreen').textContent=on?'退出全屏':'全屏';
+    $('fullscreen').setAttribute('aria-pressed',String(on));
+  }
+  async function setFullscreen(on,manual=false){
+    if(screenPending || on===gameFullscreen())return;
+    screenPending=true;
+    const root=document.documentElement;
+    try{
+      if(on){
+        if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
+        else await root.webkitRequestFullscreen();
+        if(gameFullscreen())screen.orientation?.lock?.('landscape')?.catch(()=>{});
+      }else if(document.exitFullscreen)await document.exitFullscreen();
+      else await document.webkitExitFullscreen();
+    }catch{
+      if(manual && on){
+        hideScreenHint();$('screen-hint').textContent='当前窗口限制全屏。可用系统浏览器打开，或添加到主屏幕后进入游戏。';
+        $('screen-hint').hidden=false;hintTimer=setTimeout(hideScreenHint,5500);
+      }
+    }finally{screenPending=false;syncFullscreen();}
+  }
+  $('fullscreen').onclick=()=>void setFullscreen(!gameFullscreen(),true);
+  for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,()=>{
+    hideScreenHint();syncFullscreen();clearTouch();
+  });
+  // Browser bars may resize the viewport during a swipe. Keep that contact until
+  // the game axes actually rotate, or the browser cancels the pointer.
+  if(portrait.addEventListener)portrait.addEventListener('change',clearTouch);
+  else portrait.addListener(clearTouch);
+  function clearStick(){
+    const id=stickPointer;stickPointer=null;stickForce=0;stickAim=null;
+    stick.firstElementChild.style.transform='';
+    if(id!==null && moveZone.hasPointerCapture(id))moveZone.releasePointerCapture(id);
+  }
+  function clearTouch(){
+    clearStick();
+    if(triggerPointer!==null){
+      const id=triggerPointer;triggerPointer=null;fireEdge(0,false);trigger.classList.remove('down');
+      if(trigger.hasPointerCapture(id))trigger.releasePointerCapture(id);
+    }
+  }
   function moveStick(e){
-    const el=$('stick'),r=el.getBoundingClientRect(),screenX=e.clientX-r.left-r.width/2,screenY=e.clientY-r.top-r.height/2;
-    const rotated=matchMedia('(orientation:portrait)').matches;
-    const dx=rotated?screenY:screenX,dy=rotated?-screenX:screenY;
-    const len=Math.hypot(dx,dy),radius=r.width*.32,j=len>radius?radius/len:1;
-    el.firstElementChild.style.transform='translate('+dx*j+'px,'+dy*j+'px)';
+    const r=stick.getBoundingClientRect();
+    const x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);
+    const dx=portrait.matches?y:x,dy=portrait.matches?-x:y;
+    const len=Math.hypot(dx,dy),radius=r.width*.28,scale=len>radius?radius/len:1;
+    stick.firstElementChild.style.transform='translate('+dx*scale+'px,'+dy*scale+'px)';
     stickForce=clamp((len/radius-.12)/.88,0,1);stickAim=stickForce>0?Math.atan2(dy,dx):null;
   }
-  const stick=$('stick'),trigger=$('trigger');
-  stick.onpointerdown=e=>{if(!running||stickPointer!==null)return;e.preventDefault();stickPointer=e.pointerId;stick.setPointerCapture(e.pointerId);moveStick(e);};
-  stick.onpointermove=e=>{if(stickPointer===e.pointerId)moveStick(e);};
-  stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{
-    if(stickPointer!==e.pointerId)return;stickPointer=null;stickForce=0;stickAim=null;stick.firstElementChild.style.transform='';
+  moveZone.onpointerdown=e=>{
+    if(!running || stickPointer!==null)return;
+    e.preventDefault();stickPointer=e.pointerId;moveZone.setPointerCapture(e.pointerId);
+    moveStick(e);
+  };
+  moveZone.onpointermove=e=>{if(stickPointer===e.pointerId)moveStick(e);};
+  moveZone.onpointerup=moveZone.onpointercancel=moveZone.onlostpointercapture=e=>{
+    if(stickPointer===e.pointerId)clearStick();
   };
   trigger.onpointerdown=e=>{
     if(!running||triggerPointer!==null)return;e.preventDefault();triggerPointer=e.pointerId;trigger.setPointerCapture(e.pointerId);
@@ -5063,7 +7998,7 @@ background:#242836;color:#faf9f5;font-size:12px;box-shadow:0 2px 8px #20233133}
   trigger.onpointerup=trigger.onpointercancel=trigger.onlostpointercapture=e=>{
     if(triggerPointer!==e.pointerId)return;triggerPointer=null;fireEdge(0,false);trigger.classList.remove('down');
   };
-  for(const el of [stick,trigger])el.oncontextmenu=e=>e.preventDefault();
+  for(const el of [moveZone,trigger])el.oncontextmenu=e=>e.preventDefault();
   function controls(){
     if(device==='mobile'){
       const p=inputs[0];p.aim=stickAim??undefined;
